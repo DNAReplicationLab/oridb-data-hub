@@ -4,7 +4,7 @@
 track oridb_v3_origins
 parent oridb_v3
 bigDataUrl oridb_v3/origins.bb
-shortLabel Origins (OriDB v3)
+shortLabel Origins (OriDB)
 longLabel OriDB v3 origin records on sacCer3, coloured by evidence tier; the name links to the OriDB page
 type bigBed 9 +
 visibility pack
@@ -18,19 +18,19 @@ priority 1
 track oridb_v3_elements
 parent oridb_v3
 bigDataUrl oridb_v3/elements.bb
-shortLabel Elements (OriDB v3)
-longLabel OriDB v3 origin elements: A elements in blue and all B elements (B2, B3) in brown, the colours the origin pages use; the class is in the elementClass field and the score is the motif score as a percentage of the matrix maximum
+shortLabel Elements (OriDB)
+longLabel OriDB v3 origin elements, named accession_class: A in blue, B2 and B3 in brown, dark where confirmed and pale where predicted, the colours of the origin-page figure; score 1000 confirmed, 500 predicted, as in the site's BED export
 type bigBed 9 +
 visibility pack
 color 21,70,127
 itemRgb on
-searchIndex name
+searchIndex name,accession
 priority 2
 
 track oridb_v3_refuted
 parent oridb_v3
 bigDataUrl oridb_v3/refuted_fragments.bb
-shortLabel ARS-negative (OriDB v3)
+shortLabel ARS-neg (OriDB)
 longLabel Fragments that were cloned and did not support autonomous replication; a flag on the sites inside them, never a tier
 type bigBed 9 +
 visibility pack

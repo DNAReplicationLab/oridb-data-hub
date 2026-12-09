@@ -261,7 +261,7 @@ def render_overview_container(t, overview_id):
     return "".join(out)
 
 
-def render_sections(sections, used, datasets=(), group=False):
+def render_sections(sections, used, datasets=(), group=False, genome=None):
     """Render the supertrack declarations and the overview section.
 
     Only sections that a dataset actually uses are emitted: an empty folder in the track
@@ -292,6 +292,14 @@ def render_sections(sections, used, datasets=(), group=False):
         # dataset is not on this genome is skipped rather than written as a stanza
         # pointing at a file that is not there.
         if datasets and t["dataset"] not in datasets:
+            continue
+        # A dataset can be on an assembly without every file in it being there: OriDB's
+        # own records cover both yeasts, but only S. cerevisiae has origin elements. An
+        # entry for one such file names its assemblies, and is skipped on the others;
+        # without that it would be written as a stanza pointing at a file that is not
+        # there. Listing them, rather than skipping whatever file is absent, keeps a
+        # mistyped file name an error that bin/validate_hub.py reports.
+        if genome is not None and genome not in t.get("genomes", [genome]):
             continue
         if t.get("files"):
             # An overview entry that names several files is a comparison, not a
@@ -438,7 +446,8 @@ def main():
     used = sections_in_use(genome_dir, datasets)
     is_assembly_hub = a.genome in assembly_hub_genomes(a.hub_root)
     with open(os.path.join(genome_dir, "sections.trackDb.txt"), "w") as fh:
-        fh.write(render_sections(sections, used, datasets, group=is_assembly_hub))
+        fh.write(render_sections(sections, used, datasets, group=is_assembly_hub,
+                                 genome=a.genome))
     if is_assembly_hub:
         with open(os.path.join(genome_dir, "groups.txt"), "w") as fh:
             fh.write(render_groups(sections, used))

@@ -4,30 +4,54 @@
   "organism": "Saccharomyces cerevisiae",
   "assembly": "sacCer3",
   "measurement": "curated origin records, not a measurement",
-  "scale": "intervals; the score column shades by evidence tier",
+  "scale": "intervals; origins scored and coloured by evidence tier, elements by side (A blue, B brown) and evidence (dark confirmed, pale predicted)",
   "source": {
     "repository": "https://github.com/DNAReplicationLab/oridb-v3",
     "release": "3.0.0-trial.1",
-    "release_generated": "2026-11-21"
+    "release_generated": "2026-11-28",
+    "tables": {
+      "origins.tsv": {
+        "md5": "0b03d1af23d4916effdaf1004a49e555",
+        "rows": 1572
+      },
+      "elements.tsv": {
+        "md5": "4a48dae1168f82ce54e2cd811d2a2507",
+        "rows": 1667
+      },
+      "refuted_fragments.tsv": {
+        "md5": "6995fa025435ca71e944fb669bc0ce11",
+        "rows": 296
+      }
+    }
   },
   "provenance": {
     "pipeline": "oridb-v3/bin/build_oridb_tracks.py",
-    "pipeline_revision": null,
-    "generated": "2026-11-22T14:12:35Z"
+    "pipeline_revision": "72e74c4eb4a5945e3232ca8be24853f351407290",
+    "pipeline_sha256": "fa129c80e579a3265ac3a151a7b3dc9773fb4c70d1b3b889b776a081b12fddb2",
+    "generated": "2026-12-09T19:32:25Z"
   },
   "tracks": [
     {
       "file": "origins.bb",
-      "features": 839,
-      "sha256": "36ca5325c0a6b29f8640302ef9ae7d1678ee526c593704698bf3c3de70ae1b14"
+      "plain_bed": "origins.bed",
+      "autosql": "origins.as",
+      "source_table": "origins.tsv",
+      "features": 831,
+      "sha256": "e4d11a3ff1a2e545fdcf99c36b443f2aea911e4dfea2054cb335fceaa9b9ca3e"
     },
     {
       "file": "elements.bb",
+      "plain_bed": "elements.bed",
+      "autosql": "elements.as",
+      "source_table": "elements.tsv",
       "features": 1664,
-      "sha256": "86405014b0b1b4059f85c28685e30fe30a8b382a77e3e655aa09a6aeee904470"
+      "sha256": "ef254e307a2d67e5448a65255b25a8ac3419ef2950066420ef518d31db330a96"
     },
     {
       "file": "refuted_fragments.bb",
+      "plain_bed": "refuted_fragments.bed",
+      "autosql": "refuted_fragments.as",
+      "source_table": "refuted_fragments.tsv",
       "features": 296,
       "sha256": "28de897035ff88c85ac7fec3b4c3665c50245227da16b8dcb1fbf7ad8cdb7cd9"
     }

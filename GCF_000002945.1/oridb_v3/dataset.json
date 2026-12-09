@@ -4,22 +4,32 @@
   "organism": "Schizosaccharomyces pombe",
   "assembly": "ASM294v2",
   "measurement": "curated origin records, not a measurement",
-  "scale": "intervals; the score column shades by evidence tier",
+  "scale": "intervals; origins scored and coloured by evidence tier, elements by side (A blue, B brown) and evidence (dark confirmed, pale predicted)",
   "source": {
     "repository": "https://github.com/DNAReplicationLab/oridb-v3",
     "release": "3.0.0-trial.1",
-    "release_generated": "2026-11-21"
+    "release_generated": "2026-11-28",
+    "tables": {
+      "origins.tsv": {
+        "md5": "0b03d1af23d4916effdaf1004a49e555",
+        "rows": 1572
+      }
+    }
   },
   "provenance": {
     "pipeline": "oridb-v3/bin/build_oridb_tracks.py",
-    "pipeline_revision": null,
-    "generated": "2026-11-21T23:32:43Z"
+    "pipeline_revision": "72e74c4eb4a5945e3232ca8be24853f351407290",
+    "pipeline_sha256": "fa129c80e579a3265ac3a151a7b3dc9773fb4c70d1b3b889b776a081b12fddb2",
+    "generated": "2026-12-09T19:32:25Z"
   },
   "tracks": [
     {
       "file": "origins.bb",
+      "plain_bed": "origins.bed",
+      "autosql": "origins.as",
+      "source_table": "origins.tsv",
       "features": 741,
-      "sha256": "40c2e9e0c35a0dc283d71d2a9aee73191f86fa54af5fc8005436aa57322fa860"
+      "sha256": "d1292419512294678370bcc94f1bed05b935a9f90ad694d37e559c861faff8fa"
     }
   ]
 }

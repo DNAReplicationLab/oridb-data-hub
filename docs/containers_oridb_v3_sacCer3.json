@@ -1,14 +1,14 @@
 {
   "dataset": "oridb_v3",
   "genome": "sacCer3",
-  "note": "OriDB's own records as browser tracks. The files are generated from the site release by bin/build_oridb_tracks.py in the oridb-v3 repository, not by a pipeline in this one: they are the database, rendered, and they change when it does. itemRgb carries the tier colour so one track covers every tier, and searchIndex lets a reader type an accession into the browser's position box.",
+  "note": "OriDB's own records as browser tracks. The files are generated from the site release by bin/build_oridb_tracks.py in the oridb-v3 repository, not by a pipeline in this one: they are the database, rendered, and they change when it does. itemRgb carries the colour so one track covers every tier, or every element class and evidence level, and searchIndex lets a reader type an accession into the browser's position box. Colours and scores are those of the site's own BED exports and origin-page figure. The origin and element tracks are also in the overview, so UCSC and the origin-page panel draw them by default.",
   "section": "v3",
   "containers": [],
   "tracks": [
     {
       "id": "origins",
       "file": "origins.bb",
-      "shortLabel": "Origins (OriDB v3)",
+      "shortLabel": "Origins (OriDB)",
       "longLabel": "OriDB v3 origin records on sacCer3, coloured by evidence tier; the name links to the OriDB page",
       "type": "bigBed 9 +",
       "visibility": "pack",
@@ -22,19 +22,19 @@
     {
       "id": "elements",
       "file": "elements.bb",
-      "shortLabel": "Elements (OriDB v3)",
-      "longLabel": "OriDB v3 origin elements: A elements in blue and all B elements (B2, B3) in brown, the colours the origin pages use; the class is in the elementClass field and the score is the motif score as a percentage of the matrix maximum",
+      "shortLabel": "Elements (OriDB)",
+      "longLabel": "OriDB v3 origin elements, named accession_class: A in blue, B2 and B3 in brown, dark where confirmed and pale where predicted, the colours of the origin-page figure; score 1000 confirmed, 500 predicted, as in the site's BED export",
       "type": "bigBed 9 +",
       "visibility": "pack",
       "color": "21,70,127",
       "itemRgb": true,
-      "searchIndex": "name",
+      "searchIndex": "name,accession",
       "priority": 2
     },
     {
       "id": "refuted",
       "file": "refuted_fragments.bb",
-      "shortLabel": "ARS-negative (OriDB v3)",
+      "shortLabel": "ARS-neg (OriDB)",
       "longLabel": "Fragments that were cloned and did not support autonomous replication; a flag on the sites inside them, never a tier",
       "type": "bigBed 9 +",
       "visibility": "pack",

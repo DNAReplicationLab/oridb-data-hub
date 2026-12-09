@@ -133,7 +133,8 @@ load is the overview, which holds one canonical track per measurement type, also
 in `docs/sections.json`. That is deliberate: it keeps the number of tracks the browser
 draws independent of how many datasets the hub carries. If a new dataset is the best
 available reference for its measurement type, propose swapping it into the overview rather
-than opening its section.
+than opening its section. An overview entry is written on every assembly its dataset is on; if
+its file exists on only some of them, list those in the entry's `genomes`.
 
 `bin/validate_hub.py` fails if more than `--max-default-tracks` (10) rows would be drawn on
 first load, and prints the per-section counts so you can see what a reader meets when they

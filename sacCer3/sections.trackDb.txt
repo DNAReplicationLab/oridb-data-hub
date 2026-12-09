@@ -10,7 +10,7 @@ priority 0
 track ov_origins
 parent oridb_overview
 bigDataUrl oridb_v3/origins.bb
-shortLabel Origins (OriDB v3)
+shortLabel Origins (OriDB)
 longLabel OriDB v3 origin records, coloured by evidence tier: green confirmed, blue likely, grey unsupported or not assessed
 type bigBed 9 +
 visibility pack
@@ -20,6 +20,18 @@ url https://v3.oridb.org/origin.php?id=$$
 urlLabel OriDB record:
 searchIndex name
 priority 3
+
+track ov_elements
+parent oridb_overview
+bigDataUrl oridb_v3/elements.bb
+shortLabel Elements (OriDB)
+longLabel OriDB v3 origin elements: A in blue, B2 and B3 in brown; dark confirmed, pale predicted
+type bigBed 9 +
+visibility pack
+color 21,70,127
+itemRgb on
+searchIndex name,accession
+priority 3.5
 
 track ov_mcm
 parent oridb_overview
