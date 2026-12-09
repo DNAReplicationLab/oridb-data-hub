@@ -1,0 +1,76 @@
+{
+  "dataset": "liu2023",
+  "note": "OKseqHMM results for S. cerevisiae as published by the Chen lab (Liu et al. 2023, NAR 51:e22), computed from the Hennion et al. 2020 Ok-seq of strain MCM869 (EdU, asynchronous). Display only: OriDB v3 does not use these files. An initiation zone is an HMM segment of the RFD profile, not an origin position. Files are made by pipelines/okseqhmm-liu2023/convert.py. Edit this file and re-run bin/make_trackhub.py; never hand-edit trackDb.txt.",
+  "section": "forkdir",
+  "containers": [
+    {
+      "id": "rfd",
+      "shortLabel": "RFD (Liu 2023)",
+      "longLabel": "Liu et al. (2023), OKseqHMM: fork directionality from the Hennion 2020 Ok-seq (strain MCM869, EdU, asynchronous), 50 bp bins; display only, not used by OriDB v3",
+      "graphType": "bar",
+      "viewLimits": "-1:1",
+      "yLineMark": 0.0,
+      "priority": 11,
+      "tracks": [
+        {
+          "file": "okseqhmm.rfd.bw",
+          "shortLabel": "RFD",
+          "longLabel": "RFD (C-W)/(C+W), 50 bp bins; +1 is every fork moving rightward, the same sign as McGuffee 2013 (no flip applied)",
+          "color": "26,82,118"
+        }
+      ]
+    },
+    {
+      "id": "oem",
+      "section": "initiation",
+      "shortLabel": "OEM (Liu 2023)",
+      "longLabel": "Liu et al. (2023), OKseqHMM: origin efficiency metric over 10 kb from the Hennion 2020 Ok-seq (strain MCM869, EdU, asynchronous); display only, not used by OriDB v3",
+      "graphType": "bar",
+      "viewLimits": "-0.5:0.7",
+      "yLineMark": 0.0,
+      "priority": 12,
+      "tracks": [
+        {
+          "file": "okseqhmm.oem_10kb.bw",
+          "shortLabel": "OEM 10 kb",
+          "longLabel": "Origin efficiency metric, 10 kb window, as published; the window the hub's McGuffee 2013 OEM uses",
+          "color": "214,137,16"
+        }
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "id": "iz",
+      "section": "initiation",
+      "file": "okseqhmm.iz.bb",
+      "type": "bigBed 6 +",
+      "shortLabel": "IZ HMM (Liu 2023)",
+      "longLabel": "OKseqHMM initiation zones (Liu et al. 2023): HMM 'Up' segments of the Hennion 2020 RFD (strain MCM869). A segment marks where RFD rises, not an origin position; display only, not used by OriDB v3",
+      "color": "26,82,118",
+      "visibility": "pack",
+      "priority": 13
+    },
+    {
+      "id": "tz",
+      "section": "pausing",
+      "file": "okseqhmm.tz.bb",
+      "type": "bigBed 6 +",
+      "shortLabel": "TZ HMM (Liu 2023)",
+      "longLabel": "OKseqHMM termination zones (Liu et al. 2023): HMM 'Down' segments of the Hennion 2020 RFD (strain MCM869, EdU, asynchronous); display only, not used by OriDB v3",
+      "color": "177,89,40",
+      "visibility": "pack",
+      "priority": 14
+    },
+    {
+      "id": "flat",
+      "file": "okseqhmm.flat.bb",
+      "type": "bigBed 6 +",
+      "shortLabel": "Flat (Liu 2023)",
+      "longLabel": "OKseqHMM flat zones (Liu et al. 2023): HMM segments of constant RFD in the Hennion 2020 Ok-seq, high and low told apart by hmm_state; display only, not used by OriDB v3",
+      "color": "150,150,150",
+      "visibility": "pack",
+      "priority": 15
+    }
+  ]
+}

@@ -136,3 +136,9 @@ shortLabel Fork direction
 longLabel Fork direction and polymerase usage: Okazaki fragments, ribonucleotide mapping, strand asymmetry
 priority 6
 
+track oridb_pausing
+superTrack on
+shortLabel Pausing, termination
+longLabel Fork position, pausing and replication termination
+priority 7
+

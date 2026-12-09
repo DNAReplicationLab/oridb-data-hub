@@ -1,0 +1,130 @@
+{
+  "dataset_id": "liu2023-saccer3",
+  "title": "OKseqHMM segmentation and RFD of the Hennion 2020 yeast Ok-seq (Liu et al. 2023), as published on sacCer3; display only",
+  "organism": "Saccharomyces cerevisiae",
+  "assembly": "sacCer3",
+  "bin_size_bp": 50,
+  "measurement": "replication fork directionality (RFD) and its HMM segmentation into initiation, termination and flat zones; origin efficiency metric (OEM)",
+  "scale": "RFD -1 (all forks leftward) to +1 (all forks rightward), RFD = (C - W)/(C + W) as in the hub's McGuffee 2013 fork directionality, so no flip was applied; OEM over 10 kb, -1 to 1",
+  "use_in_oridb": "display only. OriDB v3 does not use these files: they are not in its study registry, do not enter its tier rule and give no per-origin values. An initiation zone is a segment of the RFD profile, not an origin position.",
+  "licence": {
+    "repository": "GPL-3.0 (LICENSE and README of CL-CHEN-Lab/OK-Seq at the pinned commit)",
+    "zenodo": "doi 10.5281/zenodo.7428883 (release v2, 2022-12-12), licence recorded as \"other-open\"; the record is the GitHub release of the same repository",
+    "terms_applied": "redistributed under GPL-3.0 with attribution; the modifications are listed under provenance.transformations"
+  },
+  "attribution": "OKseqHMM results by the Chen team, Institut Curie (Liu Y, Wu X, d'Aubenton-Carafa Y, Thermes C, Chen CL. OKseqHMM: a genome-wide replication fork directionality analysis toolkit. Nucleic Acids Res 51:e22, 2023), from the Ok-seq data of Hennion M, Arbona JM, Lacroix L, Cruaud C, Theulot B, Le Tallec B, Proux F, Wu X, Novikova E, Engelen S, Lemainque A, Audit B, Hyrien O. FORK-seq: replication landscape of the Saccharomyces cerevisiae genome by nanopore sequencing. Genome Biol 21:125, 2020",
+  "source": {
+    "method_doi": "10.1093/nar/gkac1239",
+    "method_pubmed": "36629249",
+    "data_doi": "10.1186/s13059-020-02013-3",
+    "data_pubmed": "32456659",
+    "data_archive": "ENA PRJEB36782",
+    "strain": "MCM869 (W303-derived, thymidine-dependent)",
+    "protocol": "EdU-labelled Okazaki fragments, asynchronous YPD culture, paired-end",
+    "repository": "https://github.com/CL-CHEN-Lab/OK-Seq",
+    "commit": "21731ce50734f6749ce95ea50a58ffbc73089e3e",
+    "folder": "published_results/yeast_S_cerevisiae",
+    "zenodo_doi": "10.5281/zenodo.7428883",
+    "files_sha256": {
+      "yeast_50bp_HMM_IZ.bed": "ef62e24374485784009ca78d4a14d6f2cffacac23fd52239cb3738d568f40b23",
+      "yeast_50bp_HMM_TZ.bed": "6c04be2e1b3ee99d77a5a7d2f40a1ac924d33c5cacefe51388b7b6f540830084",
+      "yeast_50bp_HMM_highFlatZone.bed": "295aef4ba586a9d98b0883dd93bd2ff7c907bede960c30ae2fd53172747f97e6",
+      "yeast_50bp_HMM_LowFlatZone.bed": "a08f40275d4225cb23e653e58dda91094e9b4ab037ce6c8113e4f820e9ac42af",
+      "yeast_50bp_hmm_RFD_cutoff1_bs0.05kb_srt.bw": "3ce754f470bdb82dc885cf732c7d40d8a7dac6b7c7edabc3f3cb18abe29b49cb",
+      "yeast_50bp_OEM_0.05kb.bw": "d33b27deed13aa7c035f687d4ca3262d7d037219bcf92d13044162c3e591f6a6",
+      "yeast_50bp_OEM_1kb.bw": "5f3777258fe413da63df59027779e375fe426cd37aec4a00a2d1751918c4cf33",
+      "yeast_50bp_OEM_5kb.bw": "0d88e7e0d0644caeaf4d4a0dbf182f7353e1f6928bda46baf345e377aef2ea0d",
+      "yeast_50bp_OEM_10kb.bw": "2ea5742dab05d87fdbbd29233716735acbab6d6889392448e324a812b8f85797",
+      "yeast_50bp_OEM_15kb.bw": "b59b3a582727f2339f69909061e0c34a5478a1a944e61cc124b723d44d8af550",
+      "yeast_50bp_OEM_20kb.bw": "96b30d406edb3f6950a8ea3bedc85ba6a202bb3c2bf232970adfd02a12e49e71",
+      "yeast_50bp_OEM_25kb.bw": "3cd55fd958a508bd734fcc15664e43a8b7dfcf70539ecfe9dbbd4981701fdf12"
+    },
+    "files_not_served": {
+      "yeast_50bp_OEM_0.05kb.bw": "per-bin OEM, dominated by bin-to-bin noise",
+      "yeast_50bp_OEM_1kb.bw": "finer than the transition at a yeast origin; noisy",
+      "yeast_50bp_OEM_5kb.bw": "one scale is enough for display; 10 kb matches the hub's McGuffee OEM",
+      "yeast_50bp_OEM_15kb.bw": "coarser scales blur neighbouring origins",
+      "yeast_50bp_OEM_20kb.bw": "coarser scales blur neighbouring origins",
+      "yeast_50bp_OEM_25kb.bw": "coarser scales blur neighbouring origins"
+    }
+  },
+  "provenance": {
+    "pipeline": "pipelines/okseqhmm-liu2023/convert.py",
+    "generated": "2026-12-09T18:49:29Z",
+    "validation": "every published bigWig carries exactly the 17 sequences of sacCer3.chrom.sizes at identical lengths; every BED sequence is in sacCer3",
+    "transformations": [
+      "IZ, TZ and flat-zone intervals: 1-based closed -> BED half-open (start - 1)",
+      "intervals running past a chromosome end clipped to it; bp removed kept per record",
+      "flat-zone files: columns beyond chrom, start and end not used (16 published where the OKseqHMM code writes 15, so their meaning is uncertain)",
+      "high and low flat zones served together in one track, told apart by hmm_state",
+      "bigWigs: none; RFD and 10 kb OEM copied byte-for-byte"
+    ],
+    "caveats": [
+      "different strain and protocol from McGuffee 2013 (MCM869, EdU, asynchronous)",
+      "HMM transition and emission probabilities were trained on human data; the yeast smoothing window is not documented in the repository",
+      "IZ and TZ boundaries at a chromosome end are set by the chromosome, not the data"
+    ]
+  },
+  "tracks": {
+    "okseqhmm.rfd.bw": {
+      "source": "yeast_50bp_hmm_RFD_cutoff1_bs0.05kb_srt.bw",
+      "transformation": "none; copied as published",
+      "bytes": 1772987
+    },
+    "okseqhmm.oem_10kb.bw": {
+      "source": "yeast_50bp_OEM_10kb.bw",
+      "transformation": "none; copied as published",
+      "bytes": 1115151
+    },
+    "okseqhmm.iz.bb": {
+      "sources": {
+        "yeast_50bp_HMM_IZ.bed": {
+          "intervals": 348,
+          "clipped_to_chromosome_end": 11,
+          "max_bp_clipped": 49
+        }
+      },
+      "plain_bed": "okseqhmm.iz.bed",
+      "autosql": "okseqhmmSegment.as",
+      "intervals": 348,
+      "width_bp_median": 1350,
+      "transformation": "published 1-based closed intervals converted to BED (start - 1, end unchanged), clipped to the chromosome end; only chrom, start and end of the published file are used",
+      "bytes": 42904
+    },
+    "okseqhmm.tz.bb": {
+      "sources": {
+        "yeast_50bp_HMM_TZ.bed": {
+          "intervals": 787,
+          "clipped_to_chromosome_end": 3,
+          "max_bp_clipped": 23
+        }
+      },
+      "plain_bed": "okseqhmm.tz.bed",
+      "autosql": "okseqhmmSegment.as",
+      "intervals": 787,
+      "width_bp_median": 10150,
+      "transformation": "published 1-based closed intervals converted to BED (start - 1, end unchanged), clipped to the chromosome end; only chrom, start and end of the published file are used",
+      "bytes": 52028
+    },
+    "okseqhmm.flat.bb": {
+      "sources": {
+        "yeast_50bp_HMM_highFlatZone.bed": {
+          "intervals": 10,
+          "clipped_to_chromosome_end": 1,
+          "max_bp_clipped": 32
+        },
+        "yeast_50bp_HMM_LowFlatZone.bed": {
+          "intervals": 6,
+          "clipped_to_chromosome_end": 1,
+          "max_bp_clipped": 21
+        }
+      },
+      "plain_bed": "okseqhmm.flat.bed",
+      "autosql": "okseqhmmSegment.as",
+      "intervals": 16,
+      "width_bp_median": 4350,
+      "transformation": "published 1-based closed intervals converted to BED (start - 1, end unchanged), clipped to the chromosome end; only chrom, start and end of the published file are used",
+      "bytes": 34075
+    }
+  }
+}
