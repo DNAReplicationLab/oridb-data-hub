@@ -1,5 +1,5 @@
 table oridbOrigins
-"OriDB 3.0.0-trial.1 replication origins"
+"OriDB 3.0.0-trial.2 replication origins"
     (
     string  chrom;        "Reference sequence"
     uint    chromStart;   "Start, 0-based"

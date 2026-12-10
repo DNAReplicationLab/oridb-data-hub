@@ -310,17 +310,26 @@ metric, interpretable as the fraction of cells in which the origin fires.
 | statistic | value |
 |---|---|
 | calls | 383 |
-| width, median | 6250 bp |
-| width, 25th-75th percentile | 4750 - 7000 bp |
-| width, 90th percentile | 8750 bp |
-| width, range | 750 - 18000 bp |
+| width, median | 4750 bp |
+| width, 25th-75th percentile | 4000 - 5250 bp |
+| width, 90th percentile | 5750 bp |
+| width, range | 1000 - 14000 bp |
 | efficiency (OEM), median | 0.328 |
 | efficiency, IQR | 0.151 - 0.582 |
 | efficiency, maximum | 0.781 |
 
+**Widths changed on 9 December 2026 (OriDB 3.0.0-trial.2).** The intervals were first
+published at the width of the derivative peak at half its *prominence* (`peak_widths`,
+`rel_height=0.5`), which a neighbouring trough can widen: median 6,250 bp. They are now the
+width at half the peak's own *height* above zero, bounded by the same prominence bases, with
+edges rounded outward to whole 250 bp windows plus one window, as before. 376 of the 383
+intervals changed; the peak (thickStart), the identifiers, the efficiency and every other
+column did not, so no OriDB tier or value moved. The width is smoothing-limited
+(sigma = 2 kb), not the extent of the initiation site.
+
 Call width here is the width of the directionality transition — the span over which the fork
 population switches direction — and is **not** the positional error (section 10). A median of
-6.2 kb reflects the physical reality that an origin fires at different
+4.75 kb (6.2 kb at half prominence) reflects the physical reality that an origin fires at different
 times in different cells, so the switch is spread over the distance a fork travels in that window.
 It is a property of the assay, not of the initiation site, and it is why the proposal's "what counts
 as one site" question matters particularly for this axis.

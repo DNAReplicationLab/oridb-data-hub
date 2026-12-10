@@ -86,7 +86,7 @@ def oem(win, quad_bp=10000, step=1000, watson_is_plus=True):
 
 # ---------------------------------------------------------------- calling ----
 from scipy.ndimage import gaussian_filter1d
-from scipy.signal import find_peaks, peak_widths
+from scipy.signal import find_peaks, peak_prominences, peak_widths
 
 def smooth_fd(fd, sigma_win):
     """Gaussian smoothing of the FD profile; sigma_win in units of windows. NaNs interpolated."""
@@ -106,7 +106,7 @@ def derivative(fds, step=1000):
     return {c: np.gradient(f) * (1000.0 / step) for c, f in fds.items()}
 
 def call_sites(fds, deriv, step=1000, min_height=0.02, min_sep_bp=5000, mask=None):
-    """Peaks in d(FD)/dx = initiation sites. Width = FWHM of the derivative peak.
+    """Peaks in d(FD)/dx = initiation sites. Width = full width at half maximum of the derivative peak.
     Strength = (FD at right FWHM edge - FD at left edge)/2, the local efficiency estimate."""
     rows = []
     for c in sorted(deriv, key=lambda x: CHROMS.index(x)):
@@ -119,7 +119,12 @@ def call_sites(fds, deriv, step=1000, min_height=0.02, min_sep_bp=5000, mask=Non
         if len(pk) == 0: continue
         floor = np.nanmin(d[np.isfinite(d)]) if np.isfinite(d).any() else 0.0
         dw = np.where(np.isfinite(d), d, floor)          # finite copy for width measurement
-        w, wh, lf, rt = peak_widths(dw, pk, rel_height=0.5)
+        # Full width at half the peak's own HEIGHT above zero, within its prominence
+        # bases (OriDB 3.0.0-trial.2, 9 Dec 2026). rel_height=0.5 alone measures at half
+        # the PROMINENCE, which a neighbouring trough widens (median 6,250 bp against
+        # 4,750 bp). Peaks, and so every call identifier and value, are unchanged.
+        _, lb, rb = peak_prominences(dw, pk)
+        w, wh, lf, rt = peak_widths(dw, pk, rel_height=0.5, prominence_data=(dw[pk], lb, rb))
         lf = np.where(np.isfinite(lf), lf, pk - 1); rt = np.where(np.isfinite(rt), rt, pk + 1)
         for i, p in enumerate(pk):
             l = int(np.floor(lf[i])); r = int(np.ceil(rt[i]))

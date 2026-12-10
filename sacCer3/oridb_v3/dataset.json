@@ -1,34 +1,34 @@
 {
   "dataset_id": "oridb_v3-saccer3",
-  "title": "OriDB 3.0.0-trial.1 records on sacCer3",
+  "title": "OriDB 3.0.0-trial.2 records on sacCer3",
   "organism": "Saccharomyces cerevisiae",
   "assembly": "sacCer3",
   "measurement": "curated origin records, not a measurement",
   "scale": "intervals; origins scored and coloured by evidence tier, elements by side (A blue, B brown) and evidence (dark confirmed, pale predicted)",
   "source": {
     "repository": "https://github.com/DNAReplicationLab/oridb-v3",
-    "release": "3.0.0-trial.1",
-    "release_generated": "2026-11-28",
+    "release": "3.0.0-trial.2",
+    "release_generated": "2026-12-09",
     "tables": {
       "origins.tsv": {
-        "md5": "0b03d1af23d4916effdaf1004a49e555",
-        "rows": 1572
+        "md5": "1c36959959a1c0e71dc1a62882428311",
+        "rows": 1570
       },
       "elements.tsv": {
-        "md5": "4a48dae1168f82ce54e2cd811d2a2507",
+        "md5": "44cb0ef8a992b5553a1fc8b47c1ddb84",
         "rows": 1667
       },
       "refuted_fragments.tsv": {
-        "md5": "6995fa025435ca71e944fb669bc0ce11",
+        "md5": "c6ad727c58fc1315b3c0f19f9bbf6d7e",
         "rows": 296
       }
     }
   },
   "provenance": {
     "pipeline": "oridb-v3/bin/build_oridb_tracks.py",
-    "pipeline_revision": "72e74c4eb4a5945e3232ca8be24853f351407290",
+    "pipeline_revision": "a98782a9d6ba6733df4852becdc4e1545b3031bf",
     "pipeline_sha256": "fa129c80e579a3265ac3a151a7b3dc9773fb4c70d1b3b889b776a081b12fddb2",
-    "generated": "2026-12-09T19:32:25Z"
+    "generated": "2026-12-10T06:04:22Z"
   },
   "tracks": [
     {
@@ -36,8 +36,8 @@
       "plain_bed": "origins.bed",
       "autosql": "origins.as",
       "source_table": "origins.tsv",
-      "features": 831,
-      "sha256": "e4d11a3ff1a2e545fdcf99c36b443f2aea911e4dfea2054cb335fceaa9b9ca3e"
+      "features": 829,
+      "sha256": "96b27ed041ef270c36fc8a2f680737a620a9012452c3a38cd75ff29fbf4732e1"
     },
     {
       "file": "elements.bb",
@@ -45,7 +45,7 @@
       "autosql": "elements.as",
       "source_table": "elements.tsv",
       "features": 1664,
-      "sha256": "ef254e307a2d67e5448a65255b25a8ac3419ef2950066420ef518d31db330a96"
+      "sha256": "0d3ba4016dfa37f6c6bc351565bd2be9b6d0326f03cb92be12693045559d77df"
     },
     {
       "file": "refuted_fragments.bb",
@@ -53,7 +53,7 @@
       "autosql": "refuted_fragments.as",
       "source_table": "refuted_fragments.tsv",
       "features": 296,
-      "sha256": "28de897035ff88c85ac7fec3b4c3665c50245227da16b8dcb1fbf7ad8cdb7cd9"
+      "sha256": "40a21de99021df15b69b1c8f319071084338825d497a6eb08a6c5e96a36885e8"
     }
   ]
 }

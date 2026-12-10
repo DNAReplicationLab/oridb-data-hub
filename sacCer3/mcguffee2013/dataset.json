@@ -37,6 +37,7 @@
     "file": "okseq.initiation_sites.bb",
     "n": 383,
     "definition": "maxima of the derivative of fork directionality, OEM > 0.05",
-    "caveat": "efficiencies are raw OEM; the deconvolution correction of the original paper is not applied, so values near termination zones are under-estimates"
+    "caveat": "efficiencies are raw OEM; the deconvolution correction of the original paper is not applied, so values near termination zones are under-estimates",
+    "width": "full width at half the derivative peak's height above zero, within its prominence bases, edges rounded outward to 250 bp windows plus one window; changed from half-prominence widths on 2026-12-09 (OriDB 3.0.0-trial.2); peaks, names and values unchanged"
   }
 }
