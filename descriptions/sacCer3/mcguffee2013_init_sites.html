@@ -1,0 +1,18 @@
+<h2>IZ (McGuffee)</h2>
+<p>Initiation zones called from Okazaki fragment directionality (McGuffee et al. 2013, re-analysed by OriDB); score = 1000 x OEM</p>
+<h3>What it shows</h3>
+<p>From <i>Okazaki-fragment sequencing (McGuffee, Smith &amp; Whitehouse 2013), re-analysed on sacCer3</i>. The dataset measures replication fork directionality and initiation site mapping; its scales: fork directionality -1 (leftward forks) to +1 (rightward forks); OEM 0 to 1.</p>
+<h3>How to read it</h3>
+<p>Features are shaded by score: the darker, the higher.</p>
+<h3>How it was made</h3>
+<p>Re-analysed from the archive reads (2 wild-type runs) by this hub&#x27;s pipeline: Okazaki-fragment 5&#x27; ends counted per strand in 250 bp bins on sacCer3, fork directionality, its derivative and OEM computed, and initiation zones called; the authors&#x27; own tracks were used only to validate.</p>
+<p>Calls: maxima of the derivative of fork directionality, OEM &gt; 0.05. Caveat: efficiencies are raw OEM; the deconvolution correction of the original paper is not applied, so values near termination zones are under-estimates.</p>
+<p>Pipeline: <a href="https://github.com/DNAReplicationLab/oridb-data-hub/tree/main/pipelines/okseq-mcguffee2013"><code>pipelines/okseq-mcguffee2013</code></a>.</p>
+<h3>Source and citation</h3>
+<p><a href="https://doi.org/10.1016/j.molcel.2013.03.004">doi:10.1016/j.molcel.2013.03.004</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/23562327/">PMID 23562327</a><br>
+GEO <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE40696">GSE40696</a></p>
+<h3>Files</h3>
+<ul>
+<li><a href="https://dnareplicationlab.github.io/oridb-data-hub/sacCer3/mcguffee2013/okseq.initiation_sites.bb">mcguffee2013/okseq.initiation_sites.bb</a> (plain BED: <a href="https://dnareplicationlab.github.io/oridb-data-hub/sacCer3/mcguffee2013/okseq.initiation_sites.bed">okseq.initiation_sites.bed</a>)</li>
+</ul>
+<p>The record behind this page: <a href="https://dnareplicationlab.github.io/oridb-data-hub/sacCer3/mcguffee2013/dataset.json"><code>mcguffee2013/dataset.json</code></a>. Every track in the hub is described at <a href="https://v3.oridb.org/datahub.php">https://v3.oridb.org/datahub.php</a>.</p>

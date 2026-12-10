@@ -14,4 +14,5 @@ spectrum on
 scoreMin 100
 searchIndex name
 priority 1
+html ../descriptions/sacCer3/foss2024_mcm_sites.html
 

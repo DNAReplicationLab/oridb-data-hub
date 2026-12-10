@@ -1,0 +1,23 @@
+<h2>RFD (Daigaku)</h2>
+<p>Replication fork directionality from polymerase usage (Daigaku et al. 2015): +1 all forks rightward, -1 all leftward; an origin is where it rises through zero</p>
+<h3>What it shows</h3>
+<p>From <i>Polymerase usage sequencing (Pu-seq) in S. pombe (Daigaku et al. 2015), the published derived profiles on ASM294v2</i>. The dataset measures modelled replication timing, fork direction, termination and origin efficiency; its scales: see each track; the units differ between them.</p>
+<p><code>puseq.rfd.bw</code>: replication fork directionality (RFD), rightward minus leftward forks over all forks, -1 to +1; converted from the published leftward fraction L as 1 - 2L.</p>
+<h3>How to read it</h3>
+<p>Drawn on a fixed scale from -1 to 1. A horizontal line marks 0.0.</p>
+<h3>How it was made</h3>
+<p>The authors&#x27; series-level derived profiles from GEO, sequences renamed and clipped to the chromosome ends; fork direction converted from the leftward fraction to RFD (1 - 2L); values otherwise as published.</p>
+<ul>
+<li>sequences renamed chr1/chr2/chr3 -&gt; I/II/III</li>
+<li>intervals clipped to the chromosome end; intervals starting past it dropped</li>
+<li>fork direction converted from the leftward fraction L to RFD = 1 - 2L, the sign convention of every fork-direction track in the hub</li>
+</ul>
+<p>Pipeline: <a href="https://github.com/DNAReplicationLab/oridb-data-hub/tree/main/pipelines/puseq-daigaku2015/convert.py"><code>pipelines/puseq-daigaku2015/convert.py</code></a>.</p>
+<h3>Source and citation</h3>
+<p><a href="https://doi.org/10.1038/nsmb.2962">doi:10.1038/nsmb.2962</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/25664722/">PMID 25664722</a><br>
+GEO <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE62108">GSE62108</a></p>
+<h3>Files</h3>
+<ul>
+<li><a href="https://dnareplicationlab.github.io/oridb-data-hub/GCF_000002945.1/daigaku2015/puseq.rfd.bw">daigaku2015/puseq.rfd.bw</a></li>
+</ul>
+<p>The record behind this page: <a href="https://dnareplicationlab.github.io/oridb-data-hub/GCF_000002945.1/daigaku2015/dataset.json"><code>daigaku2015/dataset.json</code></a>. Every track in the hub is described at <a href="https://v3.oridb.org/datahub.php">https://v3.oridb.org/datahub.php</a>.</p>

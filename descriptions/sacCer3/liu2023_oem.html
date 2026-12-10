@@ -1,0 +1,28 @@
+<h2>OEM (Liu 2023)</h2>
+<p>Liu et al. (2023), OKseqHMM: origin efficiency metric over 10 kb from the Hennion 2020 Ok-seq (strain MCM869, EdU, asynchronous); display only, not used by OriDB v3</p>
+<h3>What it shows</h3>
+<p>From <i>OKseqHMM segmentation and RFD of the Hennion 2020 yeast Ok-seq (Liu et al. 2023), as published on sacCer3; display only</i>. The dataset measures replication fork directionality (RFD) and its HMM segmentation into initiation, termination and flat zones; origin efficiency metric (OEM); its scales: RFD -1 (all forks leftward) to +1 (all forks rightward), RFD = (C - W)/(C + W) as in the hub&#x27;s McGuffee 2013 fork directionality, so no flip was applied; OEM over 10 kb, -1 to 1.</p>
+<p><b>Use in OriDB:</b> display only. OriDB v3 does not use these files: they are not in its study registry, do not enter its tier rule and give no per-origin values. An initiation zone is a segment of the RFD profile, not an origin position.</p>
+<h3>How to read it</h3>
+<p>Drawn on a fixed scale from -0.5 to 0.7. A horizontal line marks 0.0.</p>
+<h3>How it was made</h3>
+<p>The Chen lab&#x27;s published OKseqHMM results at a pinned commit: bigWigs copied byte for byte; HMM segments converted from 1-based closed intervals to BED and clipped at chromosome ends.</p>
+<ul>
+<li>IZ, TZ and flat-zone intervals: 1-based closed -&gt; BED half-open (start - 1)</li>
+<li>intervals running past a chromosome end clipped to it; bp removed kept per record</li>
+<li>flat-zone files: columns beyond chrom, start and end not used (16 published where the OKseqHMM code writes 15, so their meaning is uncertain)</li>
+<li>high and low flat zones served together in one track, told apart by hmm_state</li>
+<li>bigWigs: none; RFD and 10 kb OEM copied byte-for-byte</li>
+</ul>
+<p>Pipeline: <a href="https://github.com/DNAReplicationLab/oridb-data-hub/tree/main/pipelines/okseqhmm-liu2023/convert.py"><code>pipelines/okseqhmm-liu2023/convert.py</code></a>.</p>
+<p>Licence: redistributed under GPL-3.0 with attribution; the modifications are listed under provenance.transformations.</p>
+<h3>Source and citation</h3>
+<p>OKseqHMM results by the Chen team, Institut Curie (Liu Y, Wu X, d&#x27;Aubenton-Carafa Y, Thermes C, Chen CL. OKseqHMM: a genome-wide replication fork directionality analysis toolkit. Nucleic Acids Res 51:e22, 2023), from the Ok-seq data of Hennion M, Arbona JM, Lacroix L, Cruaud C, Theulot B, Le Tallec B, Proux F, Wu X, Novikova E, Engelen S, Lemainque A, Audit B, Hyrien O. FORK-seq: replication landscape of the Saccharomyces cerevisiae genome by nanopore sequencing. Genome Biol 21:125, 2020<br>
+method: <a href="https://doi.org/10.1093/nar/gkac1239">doi:10.1093/nar/gkac1239</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/36629249/">PMID 36629249</a><br>
+data: <a href="https://doi.org/10.1186/s13059-020-02013-3">doi:10.1186/s13059-020-02013-3</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/32456659/">PMID 32456659</a><br>
+ENA PRJEB36782</p>
+<h3>Files</h3>
+<ul>
+<li><a href="https://dnareplicationlab.github.io/oridb-data-hub/sacCer3/liu2023/okseqhmm.oem_10kb.bw">liu2023/okseqhmm.oem_10kb.bw</a></li>
+</ul>
+<p>The record behind this page: <a href="https://dnareplicationlab.github.io/oridb-data-hub/sacCer3/liu2023/dataset.json"><code>liu2023/dataset.json</code></a>. Every track in the hub is described at <a href="https://v3.oridb.org/datahub.php">https://v3.oridb.org/datahub.php</a>.</p>

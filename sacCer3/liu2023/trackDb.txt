@@ -3,12 +3,11 @@
 
 track liu2023_rfd
 parent oridb_forkdir
-container multiWig
-aggregate solidOverlay
-showSubtrackColorOnUi on
+bigDataUrl liu2023/okseqhmm.rfd.bw
 shortLabel RFD (Liu 2023)
 longLabel Liu et al. (2023), OKseqHMM: fork directionality from the Hennion 2020 Ok-seq (strain MCM869, EdU, asynchronous), 50 bp bins; display only, not used by OriDB v3
 type bigWig
+color 26,82,118
 viewLimits -1:1
 autoScale off
 alwaysZero off
@@ -19,23 +18,15 @@ gridDefault off
 maxHeightPixels 100:100:8
 visibility full
 priority 11
-
-    track rfd_okseqhmm_rfd
-    parent liu2023_rfd on
-    bigDataUrl liu2023/okseqhmm.rfd.bw
-    shortLabel RFD
-    longLabel RFD (C-W)/(C+W), 50 bp bins; +1 is every fork moving rightward, the same sign as McGuffee 2013 (no flip applied)
-    type bigWig
-    color 26,82,118
+html ../descriptions/sacCer3/liu2023_rfd.html
 
 track liu2023_oem
 parent oridb_initiation
-container multiWig
-aggregate solidOverlay
-showSubtrackColorOnUi on
+bigDataUrl liu2023/okseqhmm.oem_10kb.bw
 shortLabel OEM (Liu 2023)
 longLabel Liu et al. (2023), OKseqHMM: origin efficiency metric over 10 kb from the Hennion 2020 Ok-seq (strain MCM869, EdU, asynchronous); display only, not used by OriDB v3
 type bigWig
+color 214,137,16
 viewLimits -0.5:0.7
 autoScale off
 alwaysZero off
@@ -46,14 +37,7 @@ gridDefault off
 maxHeightPixels 100:100:8
 visibility full
 priority 12
-
-    track oem_okseqhmm_oem_10kb
-    parent liu2023_oem on
-    bigDataUrl liu2023/okseqhmm.oem_10kb.bw
-    shortLabel OEM 10 kb
-    longLabel Origin efficiency metric, 10 kb window, as published; the window the hub's McGuffee 2013 OEM uses
-    type bigWig
-    color 214,137,16
+html ../descriptions/sacCer3/liu2023_oem.html
 
 track liu2023_iz
 parent oridb_initiation
@@ -64,6 +48,7 @@ type bigBed 6 +
 visibility pack
 color 26,82,118
 priority 13
+html ../descriptions/sacCer3/liu2023_iz.html
 
 track liu2023_tz
 parent oridb_pausing
@@ -74,6 +59,7 @@ type bigBed 6 +
 visibility pack
 color 177,89,40
 priority 14
+html ../descriptions/sacCer3/liu2023_tz.html
 
 track liu2023_flat
 parent oridb_forkdir
@@ -84,4 +70,5 @@ type bigBed 6 +
 visibility pack
 color 150,150,150
 priority 15
+html ../descriptions/sacCer3/liu2023_flat.html
 

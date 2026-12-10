@@ -1,0 +1,19 @@
+<h2>rep1 plus</h2>
+<p>Orc2-Flag, G2 arrest, replicate 1, plus-strand read coverage per million mapped reads; exonuclease stop points mark one edge of the footprint</p>
+<h3>What it shows</h3>
+<p>From <i>ORC and MCM2-7 ChIP-exo in G1 and G2 arrest (Reuter et al. 2024), as deposited on sacCer3</i>. The dataset measures Orc2 and Mcm4 occupancy by ChIP-exo; its scales: combined tracks: CPM with reads extended to ~209 bp, genome-wide mean 17.1 in every sample; strand tracks: coverage per million mapped reads at the 50 bp read length, about 4.2x lower in height for that reason.</p>
+<p>Drawn overlaid with the other files of <b>ORC G2+- (Reuter)</b>: Orc2-Flag, G2 arrest (Reuter et al. 2024): plus-strand coverage above the axis and minus-strand below, both replicates; the gap between the two strand peaks is the protected footprint</p>
+<h3>How to read it</h3>
+<p>The y-axis scales to the data in view, shared by every overlaid file so they compare like with like; with auto-scaling off it falls back to -150:150. A horizontal line marks 0.0.</p>
+<h3>How it was made</h3>
+<p>Combined tracks are the authors&#x27; deposited bigWigs, unchanged; strand tracks are the authors&#x27; deposited strand files rescaled to coverage per million mapped reads; the footprint call sets are the paper&#x27;s published tables, as transcribed by OriDB.</p>
+<p>Pipeline: <a href="https://github.com/DNAReplicationLab/oridb-data-hub/tree/main/pipelines/chipexo-reuter2024"><code>pipelines/chipexo-reuter2024</code></a>.</p>
+<h3>Source and citation</h3>
+<p>Reuter LM, Khadayate SP, Mossler A, Liebl K, Faull SV, Karimi MM, Speck C. MCM2-7 loading-dependent ORC release ensures genome-wide origin licensing. Nat Commun 15:7306 (2024)<br>
+<a href="https://doi.org/10.1038/s41467-024-51538-9">doi:10.1038/s41467-024-51538-9</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/39181881/">PMID 39181881</a><br>
+GEO <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE240779">GSE240779</a>, <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE173527">GSE173527</a></p>
+<h3>Files</h3>
+<ul>
+<li><a href="https://dnareplicationlab.github.io/oridb-data-hub/sacCer3/reuter2024/chipexo.orc2_g2_rep1.pos.bw">reuter2024/chipexo.orc2_g2_rep1.pos.bw</a></li>
+</ul>
+<p>The record behind this page: <a href="https://dnareplicationlab.github.io/oridb-data-hub/sacCer3/reuter2024/dataset.json"><code>reuter2024/dataset.json</code></a>. Every track in the hub is described at <a href="https://v3.oridb.org/datahub.php">https://v3.oridb.org/datahub.php</a>.</p>

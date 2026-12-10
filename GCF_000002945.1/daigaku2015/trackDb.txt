@@ -3,12 +3,11 @@
 
 track daigaku2015_trep
 parent oridb_timing
-container multiWig
-aggregate solidOverlay
-showSubtrackColorOnUi on
+bigDataUrl daigaku2015/puseq.trep.bw
 shortLabel Timing (Daigaku)
 longLabel Modelled replication time (Trep) calculated from Pu-seq fork directions in an asynchronous culture (Daigaku et al. 2015), not a measured time course; early replication plots high
 type bigWig
+color 106,61,154
 viewLimits -60:-20
 autoScale off
 alwaysZero off
@@ -19,23 +18,15 @@ gridDefault off
 maxHeightPixels 100:100:8
 visibility full
 priority 10
-
-    track trep_puseq_trep
-    parent daigaku2015_trep on
-    bigDataUrl daigaku2015/puseq.trep.bw
-    shortLabel Modelled Trep
-    longLabel Trep modelled from polymerase-usage fork directions, 1 kb bins (Daigaku et al. 2015)
-    type bigWig
-    color 106,61,154
+html ../descriptions/GCF_000002945.1/daigaku2015_trep.html
 
 track daigaku2015_forkdir
 parent oridb_forkdir
-container multiWig
-aggregate solidOverlay
-showSubtrackColorOnUi on
+bigDataUrl daigaku2015/puseq.rfd.bw
 shortLabel RFD (Daigaku)
 longLabel Replication fork directionality from polymerase usage (Daigaku et al. 2015): +1 all forks rightward, -1 all leftward; an origin is where it rises through zero
 type bigWig
+color 26,82,118
 viewLimits -1:1
 autoScale off
 alwaysZero off
@@ -46,23 +37,15 @@ gridDefault off
 maxHeightPixels 100:100:8
 visibility full
 priority 10
-
-    track forkdir_puseq_rfd
-    parent daigaku2015_forkdir on
-    bigDataUrl daigaku2015/puseq.rfd.bw
-    shortLabel RFD
-    longLabel Fork directionality, rightward minus leftward over all forks, 1 kb bins; converted from the published leftward fraction L as 1 - 2L (Daigaku et al. 2015)
-    type bigWig
-    color 26,82,118
+html ../descriptions/GCF_000002945.1/daigaku2015_forkdir.html
 
 track daigaku2015_termination
 parent oridb_pausing
-container multiWig
-aggregate solidOverlay
-showSubtrackColorOnUi on
+bigDataUrl daigaku2015/puseq.termination.bw
 shortLabel Term. (Daigaku)
 longLabel Percentage of termination events, from polymerase usage (Daigaku et al. 2015); published as a 1 kb window every 300 bp and drawn in 300 bp bins at the window centre
 type bigWig
+color 177,89,40
 viewLimits 0:14
 autoScale off
 alwaysZero off
@@ -72,14 +55,7 @@ gridDefault off
 maxHeightPixels 100:100:8
 visibility full
 priority 10
-
-    track termination_puseq_termination
-    parent daigaku2015_termination on
-    bigDataUrl daigaku2015/puseq.termination.bw
-    shortLabel Termination
-    longLabel Termination events as a percentage per window (Daigaku et al. 2015)
-    type bigWig
-    color 177,89,40
+html ../descriptions/GCF_000002945.1/daigaku2015_termination.html
 
 track daigaku2015_origins
 parent oridb_initiation
@@ -93,4 +69,5 @@ useScore 1
 spectrum on
 scoreMin 100
 priority 5
+html ../descriptions/GCF_000002945.1/daigaku2015_origins.html
 

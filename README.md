@@ -13,6 +13,8 @@ The first dataset, `muller2014`, comes from
 
 ```
 hub.txt                       hub-level metadata
+description.html              the hub's description page, generated (bin/make_descriptions.py)
+descriptions/<genome>/        one generated description page per trackDb stanza
 genomes.txt                   which assemblies are served
 sacCer3.chrom.sizes           one per assembly, used by the validator
 GCF_000002945.1.chrom.sizes
@@ -29,6 +31,7 @@ sacCer3/
 GCF_000002945.1/              S. pombe tracks, drawn on UCSC's GenArk copy of ASM294v2
 bin/
   make_trackhub.py            generate or refresh one dataset's stanza
+  make_descriptions.py        write description.html and every stanza's description page
   validate_hub.py             check the hub before serving it
 docs/adding-a-dataset.md
 docs/trep_peak_calls.md       how the muller2014 origin calls were made
@@ -121,10 +124,14 @@ python3 bin/validate_hub.py --hub-root . --chrom-sizes sacCer3.chrom.sizes
 
 It follows the `include` chain, checks every `bigDataUrl` resolves **the way UCSC resolves
 it** — relative to the trackDb named in `genomes.txt`, not relative to the included file —
-checks every subtrack has a parent, and checks every track's sequence names and lengths
-match the assembly. A hub that is
+checks every subtrack has a parent, checks every track's sequence names and lengths
+match the assembly, checks every stanza names a description page that exists, and fails a
+`shortLabel` over UCSC's 17 characters. A hub that is
 wrong in any of these ways fails in the browser with a message naming a line in a file the
 reader has never seen, so it is worth catching here.
+
+UCSC's own checker passes the hub too. Run it on the checkout, no server needed:
+`hubCheck $PWD/hub.txt` (from hgdownload.soe.ucsc.edu/admin/exe/).
 
 Note for anyone extending the tooling: do not use `pyBigWig`'s `header()` to read a track's
 value range. In 0.3.30 it casts `minVal`/`maxVal` to int, so a profile spanning 0.93–2.28

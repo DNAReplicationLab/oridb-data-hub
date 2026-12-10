@@ -14,4 +14,5 @@ url https://v3.oridb.org/origin.php?id=$$
 urlLabel OriDB record:
 searchIndex name
 priority 1
+html ../descriptions/GCF_000002945.1/oridb_v3_origins.html
 

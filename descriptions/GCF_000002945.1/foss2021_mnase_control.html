@@ -1,0 +1,23 @@
+<h2>MNase (Foss 2021)</h2>
+<p>Free MNase without a tethered protein (Foss et al. 2021): the accessibility background that Mcm2-ChEC signal is read against</p>
+<h3>What it shows</h3>
+<p>From <i>Mcm2-ChEC in S. pombe (Foss et al. 2021), per-base read depths binned to 25 bp on ASM294v2</i>. The dataset measures MCM2-7 occupancy by chromatin endogenous cleavage (ChEC); its scales: read depth divided by the genome-wide mean depth of that library; 1 = average coverage.</p>
+<p><code>free_mnase.rep1.bw</code>: Free MNase control rep1.</p>
+<h3>How to read it</h3>
+<p>Drawn on a fixed scale from 0 to 10.</p>
+<h3>How it was made</h3>
+<p>The authors&#x27; per-base read-depth tables from GEO, averaged into 25 bp bins, divided by each library&#x27;s genome-wide mean depth, and sequences renamed to I, II, III.</p>
+<ul>
+<li>sequences renamed chrI/chrII/chrIII -&gt; I/II/III</li>
+<li>per-base depth averaged into 25 bp bins</li>
+<li>each track divided by its own genome-wide mean depth</li>
+</ul>
+<p>Pipeline: <a href="https://github.com/DNAReplicationLab/oridb-data-hub/tree/main/pipelines/mcm2chec-foss2021/convert.py"><code>pipelines/mcm2chec-foss2021/convert.py</code></a>.</p>
+<h3>Source and citation</h3>
+<p><a href="https://doi.org/10.1371/journal.pgen.1009714">doi:10.1371/journal.pgen.1009714</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/34473702/">PMID 34473702</a><br>
+GEO <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE150800">GSE150800</a></p>
+<h3>Files</h3>
+<ul>
+<li><a href="https://dnareplicationlab.github.io/oridb-data-hub/GCF_000002945.1/foss2021/free_mnase.rep1.bw">foss2021/free_mnase.rep1.bw</a></li>
+</ul>
+<p>The record behind this page: <a href="https://dnareplicationlab.github.io/oridb-data-hub/GCF_000002945.1/foss2021/dataset.json"><code>foss2021/dataset.json</code></a>. Every track in the hub is described at <a href="https://v3.oridb.org/datahub.php">https://v3.oridb.org/datahub.php</a>.</p>

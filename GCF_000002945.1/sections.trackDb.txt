@@ -6,6 +6,7 @@ superTrack on show
 shortLabel OriDB overview
 longLabel OriDB overview: one reference track per measurement type, drawn by default
 priority 0
+html ../descriptions/GCF_000002945.1/oridb_overview.html
 
 track ov_origins
 parent oridb_overview
@@ -20,6 +21,7 @@ url https://v3.oridb.org/origin.php?id=$$
 urlLabel OriDB record:
 searchIndex name
 priority 3
+html ../descriptions/GCF_000002945.1/ov_origins.html
 
 track ov_sp_mcm
 parent oridb_overview
@@ -35,6 +37,7 @@ alwaysZero off
 graphTypeDefault bar
 maxHeightPixels 100:100:8
 priority 4
+html ../descriptions/GCF_000002945.1/ov_sp_mcm.html
 
 track ov_sp_init
 parent oridb_overview
@@ -44,7 +47,11 @@ longLabel Pu-seq origin calls (Daigaku et al. 2015), not OriDB records: shaded b
 type bigBed 6 +
 visibility pack
 color 26,82,118
+useScore 1
+spectrum on
+scoreMin 100
 priority 5
+html ../descriptions/GCF_000002945.1/ov_sp_init.html
 
 track ov_sp_fd
 parent oridb_overview
@@ -62,6 +69,7 @@ maxHeightPixels 100:100:8
 yLineOnOff on
 yLineMark 0.0
 priority 6
+html ../descriptions/GCF_000002945.1/ov_sp_fd.html
 
 track ov_sp_timing
 parent oridb_overview
@@ -78,46 +86,54 @@ graphTypeDefault points
 maxHeightPixels 100:100:8
 negateValues on
 priority 7
+html ../descriptions/GCF_000002945.1/ov_sp_timing.html
 
 track oridb_annotation
 superTrack on
 shortLabel Genes
 longLabel Reference gene annotation: SGD on S. cerevisiae, PomBase on S. pombe
 priority 1
+html ../descriptions/GCF_000002945.1/oridb_annotation.html
 
 track oridb_v3
 superTrack on
 shortLabel OriDB v3 records
 longLabel OriDB v3: origin intervals, origin elements and fragments that failed an ARS assay
 priority 2
+html ../descriptions/GCF_000002945.1/oridb_v3.html
 
 track oridb_timing
 superTrack on
-shortLabel Replication timing
+shortLabel Repl. timing
 longLabel Replication timing and copy-number profiles through S phase
 priority 3
+html ../descriptions/GCF_000002945.1/oridb_timing.html
 
 track oridb_initiation
 superTrack on
-shortLabel Initiation mapping
+shortLabel Initiation
 longLabel Origin position and efficiency: initiation site and zone mapping
 priority 4
+html ../descriptions/GCF_000002945.1/oridb_initiation.html
 
 track oridb_footprint
 superTrack on
-shortLabel Licensing footprints
+shortLabel Licensing
 longLabel Licensing: ORC and MCM2-7 occupancy, footprints and binding sites
 priority 5
+html ../descriptions/GCF_000002945.1/oridb_footprint.html
 
 track oridb_forkdir
 superTrack on
 shortLabel Fork direction
 longLabel Fork direction and polymerase usage: Okazaki fragments, ribonucleotide mapping, strand asymmetry
 priority 6
+html ../descriptions/GCF_000002945.1/oridb_forkdir.html
 
 track oridb_pausing
 superTrack on
-shortLabel Pausing, termination
+shortLabel Termination
 longLabel Fork position, pausing and replication termination
 priority 7
+html ../descriptions/GCF_000002945.1/oridb_pausing.html
 

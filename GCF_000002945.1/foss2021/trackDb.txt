@@ -6,7 +6,7 @@ parent oridb_footprint
 container multiWig
 aggregate solidOverlay
 showSubtrackColorOnUi on
-shortLabel Mcm2 HU vs G1 (Foss 2021)
+shortLabel HU/G1 (Foss 2021)
 longLabel Mcm2-ChEC occupancy in hydroxyurea and in G1, all fragment sizes (Foss et al. 2021); 1 is average coverage for that library
 type bigWig
 viewLimits 0:10
@@ -18,6 +18,7 @@ gridDefault off
 maxHeightPixels 100:100:8
 visibility full
 priority 10
+html ../descriptions/GCF_000002945.1/foss2021_mcm_all.html
 
     track mcm_all_mcm2chec_hu_rep1_all
     parent foss2021_mcm_all on
@@ -26,6 +27,7 @@ priority 10
     longLabel Mcm2-ChEC, hydroxyurea, replicate 1, all fragment sizes
     type bigWig
     color 26,82,118
+    html ../descriptions/GCF_000002945.1/mcm_all_mcm2chec_hu_rep1_all.html
 
     track mcm_all_mcm2chec_g1_rep1_all
     parent foss2021_mcm_all on
@@ -34,13 +36,14 @@ priority 10
     longLabel Mcm2-ChEC, G1 arrest, replicate 1, all fragment sizes
     type bigWig
     color 217,95,2
+    html ../descriptions/GCF_000002945.1/mcm_all_mcm2chec_g1_rep1_all.html
 
 track foss2021_mcm_51_100
 parent oridb_footprint
 container multiWig
 aggregate solidOverlay
 showSubtrackColorOnUi on
-shortLabel Mcm2 51-100 bp (Foss 2021)
+shortLabel 51-100 bp (Foss)
 longLabel Mcm2-ChEC occupancy from 51-100 bp fragments, HU against G1 (Foss et al. 2021); the fragment class closest to a single MCM footprint
 type bigWig
 viewLimits 0:10
@@ -52,6 +55,7 @@ gridDefault off
 maxHeightPixels 100:100:8
 visibility full
 priority 11
+html ../descriptions/GCF_000002945.1/foss2021_mcm_51_100.html
 
     track mcm_51_100_mcm2chec_hu_rep1_51_100bp
     parent foss2021_mcm_51_100 on
@@ -60,6 +64,7 @@ priority 11
     longLabel Mcm2-ChEC, hydroxyurea, 51-100 bp fragments
     type bigWig
     color 26,82,118
+    html ../descriptions/GCF_000002945.1/mcm_51_100_mcm2chec_hu_rep1_51_100bp.html
 
     track mcm_51_100_mcm2chec_g1_rep1_51_100bp
     parent foss2021_mcm_51_100 on
@@ -68,13 +73,14 @@ priority 11
     longLabel Mcm2-ChEC, G1 arrest, 51-100 bp fragments
     type bigWig
     color 217,95,2
+    html ../descriptions/GCF_000002945.1/mcm_51_100_mcm2chec_g1_rep1_51_100bp.html
 
 track foss2021_mcm_151_200
 parent oridb_footprint
 container multiWig
 aggregate solidOverlay
 showSubtrackColorOnUi on
-shortLabel Mcm2 151-200 bp (Foss 2021)
+shortLabel 151-200 bp (Foss)
 longLabel Mcm2-ChEC occupancy from 151-200 bp fragments, HU against G1 (Foss et al. 2021)
 type bigWig
 viewLimits 0:10
@@ -86,6 +92,7 @@ gridDefault off
 maxHeightPixels 100:100:8
 visibility full
 priority 12
+html ../descriptions/GCF_000002945.1/foss2021_mcm_151_200.html
 
     track mcm_151_200_mcm2chec_hu_rep1_151_200bp
     parent foss2021_mcm_151_200 on
@@ -94,6 +101,7 @@ priority 12
     longLabel Mcm2-ChEC, hydroxyurea, 151-200 bp fragments
     type bigWig
     color 26,82,118
+    html ../descriptions/GCF_000002945.1/mcm_151_200_mcm2chec_hu_rep1_151_200bp.html
 
     track mcm_151_200_mcm2chec_g1_rep1_151_200bp
     parent foss2021_mcm_151_200 on
@@ -102,13 +110,14 @@ priority 12
     longLabel Mcm2-ChEC, G1 arrest, 151-200 bp fragments
     type bigWig
     color 217,95,2
+    html ../descriptions/GCF_000002945.1/mcm_151_200_mcm2chec_g1_rep1_151_200bp.html
 
 track foss2021_mcm_reps
 parent oridb_footprint
 container multiWig
 aggregate solidOverlay
 showSubtrackColorOnUi on
-shortLabel Mcm2 HU reps (Foss 2021)
+shortLabel HU reps (Foss)
 longLabel The two hydroxyurea replicates against each other (Foss et al. 2021); rep2 was sequenced about three times as deeply, which the scaling removes
 type bigWig
 viewLimits 0:10
@@ -120,6 +129,7 @@ gridDefault off
 maxHeightPixels 100:100:8
 visibility full
 priority 13
+html ../descriptions/GCF_000002945.1/foss2021_mcm_reps.html
 
     track mcm_reps_mcm2chec_hu_rep1_all
     parent foss2021_mcm_reps on
@@ -128,6 +138,7 @@ priority 13
     longLabel Mcm2-ChEC, hydroxyurea, replicate 1
     type bigWig
     color 26,82,118
+    html ../descriptions/GCF_000002945.1/mcm_reps_mcm2chec_hu_rep1_all.html
 
     track mcm_reps_mcm2chec_hu_rep2_all
     parent foss2021_mcm_reps on
@@ -136,15 +147,15 @@ priority 13
     longLabel Mcm2-ChEC, hydroxyurea, replicate 2
     type bigWig
     color 117,112,179
+    html ../descriptions/GCF_000002945.1/mcm_reps_mcm2chec_hu_rep2_all.html
 
 track foss2021_mnase_control
 parent oridb_footprint
-container multiWig
-aggregate solidOverlay
-showSubtrackColorOnUi on
-shortLabel Free MNase (Foss 2021)
+bigDataUrl foss2021/free_mnase.rep1.bw
+shortLabel MNase (Foss 2021)
 longLabel Free MNase without a tethered protein (Foss et al. 2021): the accessibility background that Mcm2-ChEC signal is read against
 type bigWig
+color 117,112,179
 viewLimits 0:10
 autoScale off
 alwaysZero off
@@ -154,12 +165,5 @@ gridDefault off
 maxHeightPixels 100:100:8
 visibility full
 priority 14
-
-    track mnase_control_free_mnase_rep1
-    parent foss2021_mnase_control on
-    bigDataUrl foss2021/free_mnase.rep1.bw
-    shortLabel Free MNase
-    longLabel Free MNase control, replicate 1
-    type bigWig
-    color 117,112,179
+html ../descriptions/GCF_000002945.1/foss2021_mnase_control.html
 

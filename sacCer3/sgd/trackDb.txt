@@ -13,6 +13,7 @@ itemRgb on
 searchIndex name
 metadata panelDefault=on
 priority 1
+html ../descriptions/sacCer3/sgd_protein_coding.html
 
 track sgd_rna_genes
 parent oridb_annotation
@@ -26,4 +27,5 @@ itemRgb on
 searchIndex name
 metadata panelDefault=on
 priority 2
+html ../descriptions/sacCer3/sgd_rna_genes.html
 

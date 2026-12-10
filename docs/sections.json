@@ -1,5 +1,5 @@
 {
-  "note": "Hub-level layout. `sections` are UCSC supertracks - the folders a reader sees in the track controls - and follow the data_type values used in docs/oridb_hub_candidate_datasets.tsv, so the browser's sections and the dataset census cannot drift apart. A section with no dataset in it is not emitted. `overview` is the one section open by default: it holds OriDB's own origin and element records and one canonical track per data type, so the default view stays the same size however many datasets the hub carries. An entry may list `genomes` when its file exists on only some of the assemblies its dataset covers (the elements are S. cerevisiae only).",
+  "note": "Hub-level layout. `sections` are UCSC supertracks - the folders a reader sees in the track controls - and follow the data_type values used in docs/oridb_hub_candidate_datasets.tsv, so the browser's sections and the dataset census cannot drift apart. A section with no dataset in it is not emitted. `overview` is the one section open by default: it holds OriDB's own origin and element records and one canonical track per data type, so the default view stays the same size however many datasets the hub carries. An entry may list `genomes` when its file exists on only some of the assemblies its dataset covers (the elements are S. cerevisiae only). Every shortLabel is at most 17 characters, UCSC's limit (bin/validate_hub.py fails a longer one): '<what> (<first author> <year>)', with the year dropped where it does not fit; the full citation is in the longLabel and the description page.",
   "overview": {
     "id": "overview",
     "shortLabel": "OriDB overview",
@@ -40,7 +40,7 @@
       {
         "id": "ov_mcm",
         "dataset": "reuter2024",
-        "shortLabel": "MCM4 strands (Reuter 2024)",
+        "shortLabel": "MCM (Reuter 2024)",
         "longLabel": "MCM2-7 occupancy at licensed origins, from Mcm4-Flag ChIP-exo in G1-arrested cells (Reuter et al. 2024): plus-strand coverage above the axis and minus below, replicate 1; the gap between the two peaks is the protected footprint",
         "files": [
           {
@@ -82,7 +82,7 @@
         "dataset": "mcguffee2013",
         "file": "okseq.initiation_sites.bb",
         "type": "bigBed 8 +",
-        "shortLabel": "Init zones (McGuffee 2013)",
+        "shortLabel": "IZ (McGuffee)",
         "color": "26,82,118",
         "visibility": "pack",
         "longLabel": "Initiation zones called from the Okazaki-fragment initiation signal (McGuffee et al. 2013), shaded by efficiency (OEM)",
@@ -108,7 +108,7 @@
         "dataset": "mcguffee2013",
         "file": "okseq.directionality.bw",
         "type": "bigWig",
-        "shortLabel": "Fork dir (McGuffee 2013)",
+        "shortLabel": "RFD (McGuffee)",
         "color": "26,82,118",
         "longLabel": "Replication fork directionality from Okazaki-fragment strand ratio (McGuffee et al. 2013): +1 all forks rightward, -1 all leftward; an origin is where it rises through zero",
         "viewLimits": "-1:1",
@@ -150,7 +150,7 @@
         "dataset": "muller2014",
         "file": "syncseq.trep.bw",
         "type": "bigWig",
-        "shortLabel": "Trep (Muller 2014)",
+        "shortLabel": "Trep (Muller)",
         "color": "106,61,154",
         "longLabel": "Replication timing: Trep in minutes from sync-seq (Muller et al. 2014); early replication plots high",
         "viewLimits": "-85:-25",
@@ -176,19 +176,19 @@
     },
     {
       "id": "timing",
-      "shortLabel": "Replication timing",
+      "shortLabel": "Repl. timing",
       "priority": 3,
       "longLabel": "Replication timing and copy-number profiles through S phase"
     },
     {
       "id": "initiation",
-      "shortLabel": "Initiation mapping",
+      "shortLabel": "Initiation",
       "priority": 4,
       "longLabel": "Origin position and efficiency: initiation site and zone mapping"
     },
     {
       "id": "footprint",
-      "shortLabel": "Licensing footprints",
+      "shortLabel": "Licensing",
       "priority": 5,
       "longLabel": "Licensing: ORC and MCM2-7 occupancy, footprints and binding sites"
     },
@@ -200,7 +200,7 @@
     },
     {
       "id": "pausing",
-      "shortLabel": "Pausing, termination",
+      "shortLabel": "Termination",
       "priority": 7,
       "longLabel": "Fork position, pausing and replication termination"
     },

@@ -6,7 +6,7 @@ parent oridb_timing
 container multiWig
 aggregate solidOverlay
 showSubtrackColorOnUi on
-shortLabel Timecourse (Muller 2014)
+shortLabel Sync-seq (Muller)
 longLabel Muller et al. (2014): S. cerevisiae genome replication time course from alpha-factor release
 type bigWig
 viewLimits 0.9:2.1
@@ -19,6 +19,7 @@ gridDefault off
 maxHeightPixels 100:100:8
 visibility full
 priority 1
+html ../descriptions/sacCer3/muller2014_timecourse.html
 
     track timecourse_syncseq_AUY077_90min_smooth
     parent muller2014_timecourse on
@@ -27,6 +28,7 @@ priority 1
     longLabel Muller et al. (2014): time course 90 min post alpha-factor release
     type bigWig
     color 128,128,128
+    html ../descriptions/sacCer3/timecourse_syncseq_AUY077_90min_smooth.html
 
     track timecourse_syncseq_AUY077_50min_smooth
     parent muller2014_timecourse on
@@ -35,6 +37,7 @@ priority 1
     longLabel Muller et al. (2014): time course 50 min post alpha-factor release
     type bigWig
     color 238,130,238
+    html ../descriptions/sacCer3/timecourse_syncseq_AUY077_50min_smooth.html
 
     track timecourse_syncseq_AUY077_45min_smooth
     parent muller2014_timecourse on
@@ -43,6 +46,7 @@ priority 1
     longLabel Muller et al. (2014): time course 45 min post alpha-factor release
     type bigWig
     color 0,128,0
+    html ../descriptions/sacCer3/timecourse_syncseq_AUY077_45min_smooth.html
 
     track timecourse_syncseq_AUY077_40min_smooth
     parent muller2014_timecourse on
@@ -51,6 +55,7 @@ priority 1
     longLabel Muller et al. (2014): time course 40 min post alpha-factor release
     type bigWig
     color 255,215,0
+    html ../descriptions/sacCer3/timecourse_syncseq_AUY077_40min_smooth.html
 
     track timecourse_syncseq_AUY077_35min_smooth
     parent muller2014_timecourse on
@@ -59,6 +64,7 @@ priority 1
     longLabel Muller et al. (2014): time course 35 min post alpha-factor release
     type bigWig
     color 0,0,255
+    html ../descriptions/sacCer3/timecourse_syncseq_AUY077_35min_smooth.html
 
     track timecourse_syncseq_AUY077_30min_smooth
     parent muller2014_timecourse on
@@ -67,6 +73,7 @@ priority 1
     longLabel Muller et al. (2014): time course 30 min post alpha-factor release
     type bigWig
     color 220,20,60
+    html ../descriptions/sacCer3/timecourse_syncseq_AUY077_30min_smooth.html
 
     track timecourse_syncseq_AUY077_25min_smooth
     parent muller2014_timecourse on
@@ -75,13 +82,14 @@ priority 1
     longLabel Muller et al. (2014): time course 25 min post alpha-factor release
     type bigWig
     color 127,168,217
+    html ../descriptions/sacCer3/timecourse_syncseq_AUY077_25min_smooth.html
 
 track muller2014_sortseq_ploidy
 parent oridb_timing
 container multiWig
 aggregate solidOverlay
 showSubtrackColorOnUi on
-shortLabel Ploidy (Muller 2014)
+shortLabel Ploidy (Muller)
 longLabel Muller et al. (2014): haploid and diploid S. cerevisiae sort-seq replication profiles
 type bigWig
 viewLimits 0.9:2.1
@@ -94,6 +102,7 @@ gridDefault off
 maxHeightPixels 100:100:8
 visibility full
 priority 2
+html ../descriptions/sacCer3/muller2014_sortseq_ploidy.html
 
     track sortseq_ploidy_sortseq_T9475_SOLiD_smooth
     parent muller2014_sortseq_ploidy on
@@ -102,6 +111,7 @@ priority 2
     longLabel Muller et al. (2014): diploid (T9475) sort-seq replication profile, SOLiD
     type bigWig
     color 0,0,0
+    html ../descriptions/sacCer3/sortseq_ploidy_sortseq_T9475_SOLiD_smooth.html
 
     track sortseq_ploidy_sortseq_T7107_SOLiD_smooth
     parent muller2014_sortseq_ploidy on
@@ -110,13 +120,14 @@ priority 2
     longLabel Muller et al. (2014): haploid (T7107) sort-seq replication profile, SOLiD
     type bigWig
     color 128,128,128
+    html ../descriptions/sacCer3/sortseq_ploidy_sortseq_T7107_SOLiD_smooth.html
 
 track muller2014_sortseq_platform
 parent oridb_timing
 container multiWig
 aggregate solidOverlay
 showSubtrackColorOnUi on
-shortLabel Platform (Muller 2014)
+shortLabel Platform (Muller)
 longLabel Muller et al. (2014): technology comparison for diploid S. cerevisiae sort-seq replication profiles
 type bigWig
 viewLimits 0.9:2.1
@@ -129,6 +140,7 @@ gridDefault off
 maxHeightPixels 100:100:8
 visibility full
 priority 3
+html ../descriptions/sacCer3/muller2014_sortseq_platform.html
 
     track sortseq_platform_sortseq_T9475_SOLiD_smooth
     parent muller2014_sortseq_platform on
@@ -137,6 +149,7 @@ priority 3
     longLabel Muller et al. (2014): diploid (T9475) sort-seq replication profile, SOLiD
     type bigWig
     color 0,0,0
+    html ../descriptions/sacCer3/sortseq_platform_sortseq_T9475_SOLiD_smooth.html
 
     track sortseq_platform_sortseq_T9475_Illumina_smooth
     parent muller2014_sortseq_platform on
@@ -145,15 +158,15 @@ priority 3
     longLabel Muller et al. (2014): diploid (T9475) sort-seq replication profile, Illumina
     type bigWig
     color 75,75,75
+    html ../descriptions/sacCer3/sortseq_platform_sortseq_T9475_Illumina_smooth.html
 
 track muller2014_mfaseq
 parent oridb_timing
-container multiWig
-aggregate solidOverlay
-showSubtrackColorOnUi on
-shortLabel MFA-seq (Muller 2014)
+bigDataUrl muller2014/mfaseq_T7107.smooth.bw
+shortLabel MFA-seq (Muller)
 longLabel Muller et al. (2014): marker frequency analysis, exponential versus stationary phase (T7107)
 type bigWig
+color 0,0,0
 viewLimits 0.9:1.5
 autoScale off
 alwaysZero off
@@ -164,23 +177,15 @@ gridDefault off
 maxHeightPixels 100:100:8
 visibility full
 priority 4
-
-    track mfaseq_mfaseq_T7107_smooth
-    parent muller2014_mfaseq on
-    bigDataUrl muller2014/mfaseq_T7107.smooth.bw
-    shortLabel MFA-seq
-    longLabel Muller et al. (2014): MFA-seq replication profile, exponential vs stationary phase
-    type bigWig
-    color 0,0,0
+html ../descriptions/sacCer3/muller2014_mfaseq.html
 
 track muller2014_hu
 parent oridb_initiation
-container multiWig
-aggregate solidOverlay
-showSubtrackColorOnUi on
-shortLabel HU origins (Muller 2014)
+bigDataUrl muller2014/hu_CAY106.smooth.bw
+shortLabel HU (Muller 2014)
 longLabel Muller et al. (2014): origin mapping by replication forks stalled in hydroxyurea (rad53 sml1)
 type bigWig
+color 215,48,39
 viewLimits 0.9:2.1
 autoScale off
 alwaysZero off
@@ -191,23 +196,16 @@ gridDefault off
 maxHeightPixels 100:100:8
 visibility full
 priority 5
-
-    track hu_hu_CAY106_smooth
-    parent muller2014_hu on
-    bigDataUrl muller2014/hu_CAY106.smooth.bw
-    shortLabel HU 60 min
-    longLabel Muller et al. (2014): HU-stalled fork origin mapping, 60 min after release (CAY106)
-    type bigWig
-    color 215,48,39
+html ../descriptions/sacCer3/muller2014_hu.html
 
 track muller2014_trep
 parent oridb_timing
-container multiWig
-aggregate solidOverlay
-showSubtrackColorOnUi on
-shortLabel Trep (Muller 2014)
+bigDataUrl muller2014/syncseq.trep.bw
+shortLabel Trep (Muller)
 longLabel Muller et al. (2014): median replication time (Trep, minutes from alpha-factor release)
 type bigWig
+color 0,0,0
+altColor 0,0,0
 viewLimits -85:-25
 autoScale off
 alwaysZero off
@@ -218,21 +216,13 @@ gridDefault off
 maxHeightPixels 100:100:8
 visibility full
 priority 6
-
-    track trep_syncseq_trep
-    parent muller2014_trep on
-    bigDataUrl muller2014/syncseq.trep.bw
-    shortLabel Trep
-    longLabel Muller et al. (2014): median replication time from the sync-seq time course
-    type bigWig
-    color 0,0,0
-    altColor 0,0,0
+html ../descriptions/sacCer3/muller2014_trep.html
 
 track muller2014_trep_peaks
 parent oridb_initiation
 bigDataUrl muller2014/syncseq.trep.peaks.bb
-shortLabel Trep peaks (Muller 2014)
-longLabel Origin calls from the Muller et al. (2014) Trep profile: local minima of replication time, called by OriDB
+shortLabel Trep min (Muller)
+longLabel Local minima of replication time in the Muller et al. (2014) Trep profile, called by OriDB (2 kb smoothing, at least 2 min prominence): the earliest point of a region, usually but not always an origin
 type bigBed 8 +
 visibility pack
 color 0,0,0
@@ -240,4 +230,5 @@ useScore 1
 spectrum on
 scoreMin 100
 priority 7
+html ../descriptions/sacCer3/muller2014_trep_peaks.html
 

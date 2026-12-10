@@ -3,12 +3,11 @@
 
 track mcguffee2013_fd
 parent oridb_forkdir
-container multiWig
-aggregate solidOverlay
-showSubtrackColorOnUi on
-shortLabel Fork dir (McGuffee 2013)
+bigDataUrl mcguffee2013/okseq.directionality.bw
+shortLabel RFD (McGuffee)
 longLabel McGuffee et al. (2013): replication fork directionality from Okazaki fragment strand ratio, wild type
 type bigWig
+color 26,82,118
 viewLimits -1:1
 autoScale off
 alwaysZero off
@@ -19,21 +18,14 @@ gridDefault off
 maxHeightPixels 100:100:8
 visibility full
 priority 1
-
-    track fd_okseq_directionality
-    parent mcguffee2013_fd on
-    bigDataUrl mcguffee2013/okseq.directionality.bw
-    shortLabel FD
-    longLabel Fork directionality (C-W)/(C+W), 250 bp windows, WT_A + WT_B
-    type bigWig
-    color 26,82,118
+html ../descriptions/sacCer3/mcguffee2013_fd.html
 
 track mcguffee2013_initiation
 parent oridb_initiation
 container multiWig
 aggregate solidOverlay
 showSubtrackColorOnUi on
-shortLabel Init signal (McGuffee 2013)
+shortLabel Init (McGuffee)
 longLabel McGuffee et al. (2013): initiation signal - derivative of fork directionality, and origin efficiency (OEM)
 type bigWig
 viewLimits -0.5:0.7
@@ -46,6 +38,7 @@ gridDefault off
 maxHeightPixels 100:100:8
 visibility full
 priority 2
+html ../descriptions/sacCer3/mcguffee2013_initiation.html
 
     track initiation_okseq_derivative
     parent mcguffee2013_initiation on
@@ -54,6 +47,7 @@ priority 2
     longLabel Derivative of fork directionality per kb; maxima are initiation sites
     type bigWig
     color 178,67,47
+    html ../descriptions/sacCer3/initiation_okseq_derivative.html
 
     track initiation_okseq_oem
     parent mcguffee2013_initiation on
@@ -62,13 +56,14 @@ priority 2
     longLabel Origin efficiency metric over 10 kb quadrants, raw (not deconvolved)
     type bigWig
     color 214,137,16
+    html ../descriptions/sacCer3/initiation_okseq_oem.html
 
 track mcguffee2013_strands
 parent oridb_forkdir
 container multiWig
 aggregate solidOverlay
 showSubtrackColorOnUi on
-shortLabel Okazaki (McGuffee 2013)
+shortLabel Ok-seq (McGuffee)
 longLabel McGuffee et al. (2013): Okazaki fragment coverage by strand, fragments per million, 250 bp windows
 type bigWig
 viewLimits 0:6000
@@ -80,6 +75,7 @@ gridDefault off
 maxHeightPixels 100:100:8
 visibility full
 priority 3
+html ../descriptions/sacCer3/mcguffee2013_strands.html
 
     track strands_okseq_watson
     parent mcguffee2013_strands on
@@ -88,6 +84,7 @@ priority 3
     longLabel Okazaki fragments on the Watson strand (leftward-moving forks)
     type bigWig
     color 26,82,118
+    html ../descriptions/sacCer3/strands_okseq_watson.html
 
     track strands_okseq_crick
     parent mcguffee2013_strands on
@@ -96,11 +93,12 @@ priority 3
     longLabel Okazaki fragments on the Crick strand (rightward-moving forks)
     type bigWig
     color 178,67,47
+    html ../descriptions/sacCer3/strands_okseq_crick.html
 
 track mcguffee2013_init_sites
 parent oridb_initiation
 bigDataUrl mcguffee2013/okseq.initiation_sites.bb
-shortLabel Init zones (McGuffee 2013)
+shortLabel IZ (McGuffee)
 longLabel Initiation zones called from Okazaki fragment directionality (McGuffee et al. 2013, re-analysed by OriDB); score = 1000 x OEM
 type bigBed 8 +
 visibility pack
@@ -109,4 +107,5 @@ useScore 1
 spectrum on
 scoreMin 100
 priority 4
+html ../descriptions/sacCer3/mcguffee2013_init_sites.html
 

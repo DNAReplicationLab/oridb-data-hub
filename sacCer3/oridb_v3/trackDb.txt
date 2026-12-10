@@ -14,6 +14,7 @@ url https://v3.oridb.org/origin.php?id=$$
 urlLabel OriDB record:
 searchIndex name
 priority 1
+html ../descriptions/sacCer3/oridb_v3_origins.html
 
 track oridb_v3_elements
 parent oridb_v3
@@ -26,6 +27,7 @@ color 21,70,127
 itemRgb on
 searchIndex name,accession
 priority 2
+html ../descriptions/sacCer3/oridb_v3_elements.html
 
 track oridb_v3_refuted
 parent oridb_v3
@@ -38,4 +40,5 @@ color 178,34,34
 itemRgb on
 searchIndex name
 priority 3
+html ../descriptions/sacCer3/oridb_v3_refuted.html
 

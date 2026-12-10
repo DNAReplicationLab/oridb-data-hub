@@ -45,3 +45,8 @@ jobs:
           done
           git diff --exit-code -- $(awk '/^genome /{print $2}' genomes.txt) \
             || { echo "trackDb.txt is out of date; re-run bin/make_trackhub.py and commit"; exit 1; }
+
+      # Every stanza's description page and the hub's description.html are generated from
+      # the trackDb chain and each dataset.json; a page that disagrees with them is stale.
+      - name: Description pages are in sync
+        run: python3 bin/make_descriptions.py --hub-root . --check

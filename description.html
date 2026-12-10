@@ -1,9 +1,72 @@
 <h2>OriDB data hub</h2>
-<p>Genome-wide DNA replication datasets curated for
-<a href="https://oridb.org/">OriDB</a>, served as a UCSC track hub.</p>
-<p>Tracks show relative DNA copy number measured by high-throughput sequencing, on a scale
-where 1 is unreplicated and 2 is fully replicated. Each dataset directory carries a
-<code>dataset.json</code> recording its source accessions, strains, per-sample statistics
-and file checksums.</p>
-<p>Source and issue tracker:
-<a href="https://github.com/DNAReplicationLab/oridb-data-hub">DNAReplicationLab/oridb-data-hub</a>.</p>
+<p>Genome-wide DNA replication data for <i>Saccharomyces cerevisiae</i> and <i>Schizosaccharomyces pombe</i>, shown beside the origins curated by <a href="https://v3.oridb.org/">OriDB</a>. The tracks are not all of one kind: they include replication timing, initiation and fork direction from several methods, ORC and MCM2-7 occupancy, published call sets, gene annotation and OriDB's own origin records. Units differ from track to track and are given in each track's own description, below its controls.</p>
+<h3>Assemblies</h3>
+<ul>
+<li><i>Saccharomyces cerevisiae</i>: sacCer3 (S288C, R64-1-1), a UCSC database</li>
+<li><i>Schizosaccharomyces pombe</i>: ASM294v2 (972h-), shown on UCSC&#x27;s GenArk copy of the assembly, GCF_000002945.1</li>
+</ul>
+<h3>Drawn by default</h3>
+<p>Only the overview section, <b>OriDB overview</b>, is open when the hub loads:</p>
+<ul>
+<li><i>Saccharomyces cerevisiae</i>: Origins (OriDB); Elements (OriDB); MCM (Reuter 2024); IZ (McGuffee); RFD (McGuffee); Trep (Muller).</li>
+<li><i>Schizosaccharomyces pombe</i>: Origins (OriDB); MCM (Foss 2021); Origins (Daigaku); RFD (Daigaku); Timing (Daigaku).</li>
+</ul>
+<p>OriDB origins are coloured by evidence tier, in the colours the OriDB website uses; the tiers and the rule behind them are explained at <a href="https://v3.oridb.org/methods.php">https://v3.oridb.org/methods.php</a>.</p>
+<h3>Sections</h3>
+<p>Every other track sits in a section, closed until opened from the track controls:</p>
+<ul>
+<li><b>Genes</b>: Reference gene annotation: SGD on S. cerevisiae, PomBase on S. pombe</li>
+<li><b>OriDB v3 records</b>: OriDB v3: origin intervals, origin elements and fragments that failed an ARS assay</li>
+<li><b>Repl. timing</b>: Replication timing and copy-number profiles through S phase</li>
+<li><b>Initiation</b>: Origin position and efficiency: initiation site and zone mapping</li>
+<li><b>Licensing</b>: Licensing: ORC and MCM2-7 occupancy, footprints and binding sites</li>
+<li><b>Fork direction</b>: Fork direction and polymerase usage: Okazaki fragments, ribonucleotide mapping, strand asymmetry</li>
+<li><b>Termination</b>: Fork position, pausing and replication termination</li>
+</ul>
+<h3>How to read the tracks</h3>
+<ul>
+<li>Fork direction is drawn the same way in both species: replication fork directionality (RFD), rightward minus leftward forks over all forks, from +1 (every fork moving rightward) to -1 (every fork moving leftward). An origin is where the profile rises through zero, and a termination zone where it falls through zero.</li>
+<li>Replication time is drawn with the axis turned over, so that early replication plots high, as an origin does in a copy-number profile. The <i>S. pombe</i> timing track is modelled from fork directions, not a measured time course.</li>
+<li>Call sets (origins, initiation zones, footprints, binding sites) are feature tracks; where they are shaded, darker means a higher score.</li>
+</ul>
+<h3>Datasets</h3>
+<p>Each track names its source study in its label; please cite that study when you use the data.</p>
+<ul>
+<li><i>MCM2-7 binding sites by ChEC-seq in G1 (Foss et al. 2024), as deposited on sacCer3</i> (Saccharomyces cerevisiae)<br>
+Foss EJ, Lichauco C, Gatbonton-Schwager T, Gonske SJ, Lofts B, Lao U, Bedalov A. Identification of 1600 replication origins in S. cerevisiae. eLife 12:RP88087 (2024)<br>
+<a href="https://doi.org/10.7554/eLife.88087">doi:10.7554/eLife.88087</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/38315095/">PMID 38315095</a><br>
+GEO <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE242131">GSE242131</a></li>
+<li><i>OKseqHMM segmentation and RFD of the Hennion 2020 yeast Ok-seq (Liu et al. 2023), as published on sacCer3; display only</i> (Saccharomyces cerevisiae)<br>
+OKseqHMM results by the Chen team, Institut Curie (Liu Y, Wu X, d&#x27;Aubenton-Carafa Y, Thermes C, Chen CL. OKseqHMM: a genome-wide replication fork directionality analysis toolkit. Nucleic Acids Res 51:e22, 2023), from the Ok-seq data of Hennion M, Arbona JM, Lacroix L, Cruaud C, Theulot B, Le Tallec B, Proux F, Wu X, Novikova E, Engelen S, Lemainque A, Audit B, Hyrien O. FORK-seq: replication landscape of the Saccharomyces cerevisiae genome by nanopore sequencing. Genome Biol 21:125, 2020<br>
+method: <a href="https://doi.org/10.1093/nar/gkac1239">doi:10.1093/nar/gkac1239</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/36629249/">PMID 36629249</a><br>
+data: <a href="https://doi.org/10.1186/s13059-020-02013-3">doi:10.1186/s13059-020-02013-3</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/32456659/">PMID 32456659</a><br>
+ENA PRJEB36782</li>
+<li><i>Okazaki-fragment sequencing (McGuffee, Smith &amp; Whitehouse 2013), re-analysed on sacCer3</i> (Saccharomyces cerevisiae)<br>
+<a href="https://doi.org/10.1016/j.molcel.2013.03.004">doi:10.1016/j.molcel.2013.03.004</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/23562327/">PMID 23562327</a><br>
+GEO <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE40696">GSE40696</a></li>
+<li><i>The dynamics of genome replication using deep sequencing (Muller et al. 2014), reprocessed on sacCer3</i> (Saccharomyces cerevisiae)<br>
+<a href="https://doi.org/10.1093/nar/gkt878">doi:10.1093/nar/gkt878</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/24089142/">PMID 24089142</a><br>
+GEO <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE42243">GSE42243</a>, <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE48212">GSE48212</a></li>
+<li><i>OriDB&#x27;s own records on sacCer3, rebuilt with every release</i> (Saccharomyces cerevisiae)<br>
+OriDB, <a href="https://v3.oridb.org/">https://v3.oridb.org/</a>; source <a href="https://github.com/DNAReplicationLab/oridb-v3">https://github.com/DNAReplicationLab/oridb-v3</a>; how to cite: <a href="https://v3.oridb.org/about.php">https://v3.oridb.org/about.php</a></li>
+<li><i>ORC and MCM2-7 ChIP-exo in G1 and G2 arrest (Reuter et al. 2024), as deposited on sacCer3</i> (Saccharomyces cerevisiae)<br>
+Reuter LM, Khadayate SP, Mossler A, Liebl K, Faull SV, Karimi MM, Speck C. MCM2-7 loading-dependent ORC release ensures genome-wide origin licensing. Nat Commun 15:7306 (2024)<br>
+<a href="https://doi.org/10.1038/s41467-024-51538-9">doi:10.1038/s41467-024-51538-9</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/39181881/">PMID 39181881</a><br>
+GEO <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE240779">GSE240779</a>, <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE173527">GSE173527</a></li>
+<li><i>Gene annotation from the Saccharomyces Genome Database (R64-4-1)</i> (Saccharomyces cerevisiae)<br>
+Saccharomyces Genome Database (SGD), https://www.yeastgenome.org/<br>
+<a href="https://downloads.yeastgenome.org/curation/chromosomal_feature/saccharomyces_cerevisiae.gff.gz">https://downloads.yeastgenome.org/curation/chromosomal_feature/saccharomyces_cerevisiae.gff.gz</a></li>
+<li><i>Polymerase usage sequencing (Pu-seq) in S. pombe (Daigaku et al. 2015), the published derived profiles on ASM294v2</i> (Schizosaccharomyces pombe)<br>
+<a href="https://doi.org/10.1038/nsmb.2962">doi:10.1038/nsmb.2962</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/25664722/">PMID 25664722</a><br>
+GEO <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE62108">GSE62108</a></li>
+<li><i>Mcm2-ChEC in S. pombe (Foss et al. 2021), per-base read depths binned to 25 bp on ASM294v2</i> (Schizosaccharomyces pombe)<br>
+<a href="https://doi.org/10.1371/journal.pgen.1009714">doi:10.1371/journal.pgen.1009714</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/34473702/">PMID 34473702</a><br>
+GEO <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE150800">GSE150800</a></li>
+<li><i>OriDB&#x27;s own records on ASM294v2, rebuilt with every release</i> (Schizosaccharomyces pombe)<br>
+OriDB, <a href="https://v3.oridb.org/">https://v3.oridb.org/</a>; source <a href="https://github.com/DNAReplicationLab/oridb-v3">https://github.com/DNAReplicationLab/oridb-v3</a>; how to cite: <a href="https://v3.oridb.org/about.php">https://v3.oridb.org/about.php</a></li>
+<li><i>Gene annotation from PomBase (pombase-2026-12-01)</i> (Schizosaccharomyces pombe)<br>
+PomBase, https://www.pombase.org/; Rutherford KM, Lera-Ramirez M, Wood V. PomBase: a Global Core Biodata Resource - growth, collaboration, and sustainability. Genetics 227:iyae007 (2024)<br>
+<a href="https://doi.org/10.1093/genetics/iyae007">doi:10.1093/genetics/iyae007</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/38376816/">PMID 38376816</a><br>
+<a href="https://www.pombase.org/data/releases/pombase-2026-12-01/gff/Schizosaccharomyces_pombe_all_chromosomes.gff3">https://www.pombase.org/data/releases/pombase-2026-12-01/gff/Schizosaccharomyces_pombe_all_chromosomes.gff3</a></li>
+</ul>
+<p>Full description, with every file and its provenance: <a href="https://v3.oridb.org/datahub.php">https://v3.oridb.org/datahub.php</a>. Source and issues: <a href="https://github.com/DNAReplicationLab/oridb-data-hub">https://github.com/DNAReplicationLab/oridb-data-hub</a>.</p>

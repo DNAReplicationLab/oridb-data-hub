@@ -6,7 +6,7 @@ parent oridb_footprint
 container multiWig
 aggregate solidOverlay
 showSubtrackColorOnUi on
-shortLabel ORC2 vs MCM4 G1 (Reuter 2024)
+shortLabel ORC/MCM (Reuter)
 longLabel Orc2-Flag against Mcm4-Flag ChIP-exo in G1-arrested cells (Reuter et al. 2024): where ORC sits and where the MCM2-7 double hexamer it loaded ends up; CPM, replicate 1 of each
 type bigWig
 viewLimits 0:600
@@ -18,6 +18,7 @@ gridDefault off
 maxHeightPixels 100:100:8
 visibility full
 priority 10
+html ../descriptions/sacCer3/reuter2024_orc_mcm_g1.html
 
     track orc_mcm_g1_chipexo_orc2_g1_rep1
     parent reuter2024_orc_mcm_g1 on
@@ -26,6 +27,7 @@ priority 10
     longLabel Orc2-Flag ChIP-exo, G1 arrest, replicate 1
     type bigWig
     color 26,82,118
+    html ../descriptions/sacCer3/orc_mcm_g1_chipexo_orc2_g1_rep1.html
 
     track orc_mcm_g1_chipexo_mcm4_g1_rep1
     parent reuter2024_orc_mcm_g1 on
@@ -34,13 +36,14 @@ priority 10
     longLabel Mcm4-Flag ChIP-exo, G1 arrest, replicate 1
     type bigWig
     color 27,120,55
+    html ../descriptions/sacCer3/orc_mcm_g1_chipexo_mcm4_g1_rep1.html
 
 track reuter2024_orc2_g1_vs_g2
 parent oridb_footprint
 container multiWig
 aggregate solidOverlay
 showSubtrackColorOnUi on
-shortLabel ORC2 G1 vs G2 (Reuter 2024)
+shortLabel ORC G1/2 (Reuter)
 longLabel Orc2-Flag ChIP-exo in G1 against G2 arrest (Reuter et al. 2024): the loss of ORC occupancy at origins once licensing is complete; CPM, replicate 1 of each
 type bigWig
 viewLimits 0:600
@@ -52,6 +55,7 @@ gridDefault off
 maxHeightPixels 100:100:8
 visibility full
 priority 11
+html ../descriptions/sacCer3/reuter2024_orc2_g1_vs_g2.html
 
     track orc2_g1_vs_g2_chipexo_orc2_g1_rep1
     parent reuter2024_orc2_g1_vs_g2 on
@@ -60,6 +64,7 @@ priority 11
     longLabel Orc2-Flag ChIP-exo, G1 arrest, replicate 1
     type bigWig
     color 26,82,118
+    html ../descriptions/sacCer3/orc2_g1_vs_g2_chipexo_orc2_g1_rep1.html
 
     track orc2_g1_vs_g2_chipexo_orc2_g2_rep1
     parent reuter2024_orc2_g1_vs_g2 on
@@ -68,13 +73,14 @@ priority 11
     longLabel Orc2-Flag ChIP-exo, G2 arrest, replicate 1
     type bigWig
     color 217,95,2
+    html ../descriptions/sacCer3/orc2_g1_vs_g2_chipexo_orc2_g2_rep1.html
 
 track reuter2024_mcm4_g1_reps
 parent oridb_footprint
 container multiWig
 aggregate solidOverlay
 showSubtrackColorOnUi on
-shortLabel MCM4 G1 reps (Reuter 2024)
+shortLabel MCM G1x2 (Reuter)
 longLabel Mcm4-Flag ChIP-exo in G1, the two biological replicates against each other (Reuter et al. 2024); Pearson r = 0.997 genome-wide
 type bigWig
 viewLimits 0:600
@@ -86,6 +92,7 @@ gridDefault off
 maxHeightPixels 100:100:8
 visibility full
 priority 12
+html ../descriptions/sacCer3/reuter2024_mcm4_g1_reps.html
 
     track mcm4_g1_reps_chipexo_mcm4_g1_rep1
     parent reuter2024_mcm4_g1_reps on
@@ -94,6 +101,7 @@ priority 12
     longLabel Mcm4-Flag ChIP-exo, G1 arrest, replicate 1
     type bigWig
     color 27,120,55
+    html ../descriptions/sacCer3/mcm4_g1_reps_chipexo_mcm4_g1_rep1.html
 
     track mcm4_g1_reps_chipexo_mcm4_g1_rep2
     parent reuter2024_mcm4_g1_reps on
@@ -102,13 +110,14 @@ priority 12
     longLabel Mcm4-Flag ChIP-exo, G1 arrest, replicate 2
     type bigWig
     color 102,194,165
+    html ../descriptions/sacCer3/mcm4_g1_reps_chipexo_mcm4_g1_rep2.html
 
 track reuter2024_orc2_g1_reps
 parent oridb_footprint
 container multiWig
 aggregate solidOverlay
 showSubtrackColorOnUi on
-shortLabel ORC2 G1 reps (Reuter 2024)
+shortLabel ORC G1x2 (Reuter)
 longLabel Orc2-Flag ChIP-exo in G1, the two biological replicates against each other (Reuter et al. 2024); Pearson r = 0.9925 genome-wide
 type bigWig
 viewLimits 0:600
@@ -120,6 +129,7 @@ gridDefault off
 maxHeightPixels 100:100:8
 visibility full
 priority 13
+html ../descriptions/sacCer3/reuter2024_orc2_g1_reps.html
 
     track orc2_g1_reps_chipexo_orc2_g1_rep1
     parent reuter2024_orc2_g1_reps on
@@ -128,6 +138,7 @@ priority 13
     longLabel Orc2-Flag ChIP-exo, G1 arrest, replicate 1
     type bigWig
     color 26,82,118
+    html ../descriptions/sacCer3/orc2_g1_reps_chipexo_orc2_g1_rep1.html
 
     track orc2_g1_reps_chipexo_orc2_g1_rep2
     parent reuter2024_orc2_g1_reps on
@@ -136,13 +147,14 @@ priority 13
     longLabel Orc2-Flag ChIP-exo, G1 arrest, replicate 2
     type bigWig
     color 103,169,207
+    html ../descriptions/sacCer3/orc2_g1_reps_chipexo_orc2_g1_rep2.html
 
 track reuter2024_orc2_g2_reps
 parent oridb_footprint
 container multiWig
 aggregate solidOverlay
 showSubtrackColorOnUi on
-shortLabel ORC2 G2 reps (Reuter 2024)
+shortLabel ORC G2x2 (Reuter)
 longLabel Orc2-Flag ChIP-exo in G2, the two biological replicates against each other (Reuter et al. 2024); Pearson r = 0.9945 genome-wide
 type bigWig
 viewLimits 0:600
@@ -154,6 +166,7 @@ gridDefault off
 maxHeightPixels 100:100:8
 visibility full
 priority 14
+html ../descriptions/sacCer3/reuter2024_orc2_g2_reps.html
 
     track orc2_g2_reps_chipexo_orc2_g2_rep1
     parent reuter2024_orc2_g2_reps on
@@ -162,6 +175,7 @@ priority 14
     longLabel Orc2-Flag ChIP-exo, G2 arrest, replicate 1
     type bigWig
     color 217,95,2
+    html ../descriptions/sacCer3/orc2_g2_reps_chipexo_orc2_g2_rep1.html
 
     track orc2_g2_reps_chipexo_orc2_g2_rep2
     parent reuter2024_orc2_g2_reps on
@@ -170,13 +184,14 @@ priority 14
     longLabel Orc2-Flag ChIP-exo, G2 arrest, replicate 2
     type bigWig
     color 253,174,97
+    html ../descriptions/sacCer3/orc2_g2_reps_chipexo_orc2_g2_rep2.html
 
 track reuter2024_mcm4_g1_strand
 parent oridb_footprint
 container multiWig
 aggregate solidOverlay
 showSubtrackColorOnUi on
-shortLabel MCM4 G1 strands (Reuter 2024)
+shortLabel MCM G1+- (Reuter)
 longLabel Mcm4-Flag, G1 arrest (Reuter et al. 2024): plus-strand coverage above the axis and minus-strand below, both replicates; the gap between the two strand peaks is the protected footprint
 type bigWig
 viewLimits -150:150
@@ -189,6 +204,7 @@ gridDefault off
 maxHeightPixels 100:100:8
 visibility full
 priority 15
+html ../descriptions/sacCer3/reuter2024_mcm4_g1_strand.html
 
     track mcm4_g1_strand_chipexo_mcm4_g1_rep1_pos
     parent reuter2024_mcm4_g1_strand on
@@ -197,6 +213,7 @@ priority 15
     longLabel Mcm4-Flag, G1 arrest, replicate 1, plus-strand read coverage per million mapped reads; exonuclease stop points mark one edge of the footprint
     type bigWig
     color 27,120,55
+    html ../descriptions/sacCer3/mcm4_g1_strand_chipexo_mcm4_g1_rep1_pos.html
 
     track mcm4_g1_strand_chipexo_mcm4_g1_rep1_neg
     parent reuter2024_mcm4_g1_strand on
@@ -206,6 +223,7 @@ priority 15
     type bigWig
     color 27,120,55
     altColor 27,120,55
+    html ../descriptions/sacCer3/mcm4_g1_strand_chipexo_mcm4_g1_rep1_neg.html
 
     track mcm4_g1_strand_chipexo_mcm4_g1_rep2_pos
     parent reuter2024_mcm4_g1_strand on
@@ -214,6 +232,7 @@ priority 15
     longLabel Mcm4-Flag, G1 arrest, replicate 2, plus-strand read coverage per million mapped reads; exonuclease stop points mark one edge of the footprint
     type bigWig
     color 102,194,165
+    html ../descriptions/sacCer3/mcm4_g1_strand_chipexo_mcm4_g1_rep2_pos.html
 
     track mcm4_g1_strand_chipexo_mcm4_g1_rep2_neg
     parent reuter2024_mcm4_g1_strand on
@@ -223,13 +242,14 @@ priority 15
     type bigWig
     color 102,194,165
     altColor 102,194,165
+    html ../descriptions/sacCer3/mcm4_g1_strand_chipexo_mcm4_g1_rep2_neg.html
 
 track reuter2024_orc2_g1_strand
 parent oridb_footprint
 container multiWig
 aggregate solidOverlay
 showSubtrackColorOnUi on
-shortLabel ORC2 G1 strands (Reuter 2024)
+shortLabel ORC G1+- (Reuter)
 longLabel Orc2-Flag, G1 arrest (Reuter et al. 2024): plus-strand coverage above the axis and minus-strand below, both replicates; the gap between the two strand peaks is the protected footprint
 type bigWig
 viewLimits -150:150
@@ -242,6 +262,7 @@ gridDefault off
 maxHeightPixels 100:100:8
 visibility full
 priority 16
+html ../descriptions/sacCer3/reuter2024_orc2_g1_strand.html
 
     track orc2_g1_strand_chipexo_orc2_g1_rep1_pos
     parent reuter2024_orc2_g1_strand on
@@ -250,6 +271,7 @@ priority 16
     longLabel Orc2-Flag, G1 arrest, replicate 1, plus-strand read coverage per million mapped reads; exonuclease stop points mark one edge of the footprint
     type bigWig
     color 26,82,118
+    html ../descriptions/sacCer3/orc2_g1_strand_chipexo_orc2_g1_rep1_pos.html
 
     track orc2_g1_strand_chipexo_orc2_g1_rep1_neg
     parent reuter2024_orc2_g1_strand on
@@ -259,6 +281,7 @@ priority 16
     type bigWig
     color 26,82,118
     altColor 26,82,118
+    html ../descriptions/sacCer3/orc2_g1_strand_chipexo_orc2_g1_rep1_neg.html
 
     track orc2_g1_strand_chipexo_orc2_g1_rep2_pos
     parent reuter2024_orc2_g1_strand on
@@ -267,6 +290,7 @@ priority 16
     longLabel Orc2-Flag, G1 arrest, replicate 2, plus-strand read coverage per million mapped reads; exonuclease stop points mark one edge of the footprint
     type bigWig
     color 103,169,207
+    html ../descriptions/sacCer3/orc2_g1_strand_chipexo_orc2_g1_rep2_pos.html
 
     track orc2_g1_strand_chipexo_orc2_g1_rep2_neg
     parent reuter2024_orc2_g1_strand on
@@ -276,13 +300,14 @@ priority 16
     type bigWig
     color 103,169,207
     altColor 103,169,207
+    html ../descriptions/sacCer3/orc2_g1_strand_chipexo_orc2_g1_rep2_neg.html
 
 track reuter2024_orc2_g2_strand
 parent oridb_footprint
 container multiWig
 aggregate solidOverlay
 showSubtrackColorOnUi on
-shortLabel ORC2 G2 strands (Reuter 2024)
+shortLabel ORC G2+- (Reuter)
 longLabel Orc2-Flag, G2 arrest (Reuter et al. 2024): plus-strand coverage above the axis and minus-strand below, both replicates; the gap between the two strand peaks is the protected footprint
 type bigWig
 viewLimits -150:150
@@ -295,6 +320,7 @@ gridDefault off
 maxHeightPixels 100:100:8
 visibility full
 priority 17
+html ../descriptions/sacCer3/reuter2024_orc2_g2_strand.html
 
     track orc2_g2_strand_chipexo_orc2_g2_rep1_pos
     parent reuter2024_orc2_g2_strand on
@@ -303,6 +329,7 @@ priority 17
     longLabel Orc2-Flag, G2 arrest, replicate 1, plus-strand read coverage per million mapped reads; exonuclease stop points mark one edge of the footprint
     type bigWig
     color 217,95,2
+    html ../descriptions/sacCer3/orc2_g2_strand_chipexo_orc2_g2_rep1_pos.html
 
     track orc2_g2_strand_chipexo_orc2_g2_rep1_neg
     parent reuter2024_orc2_g2_strand on
@@ -312,6 +339,7 @@ priority 17
     type bigWig
     color 217,95,2
     altColor 217,95,2
+    html ../descriptions/sacCer3/orc2_g2_strand_chipexo_orc2_g2_rep1_neg.html
 
     track orc2_g2_strand_chipexo_orc2_g2_rep2_pos
     parent reuter2024_orc2_g2_strand on
@@ -320,6 +348,7 @@ priority 17
     longLabel Orc2-Flag, G2 arrest, replicate 2, plus-strand read coverage per million mapped reads; exonuclease stop points mark one edge of the footprint
     type bigWig
     color 253,174,97
+    html ../descriptions/sacCer3/orc2_g2_strand_chipexo_orc2_g2_rep2_pos.html
 
     track orc2_g2_strand_chipexo_orc2_g2_rep2_neg
     parent reuter2024_orc2_g2_strand on
@@ -329,6 +358,7 @@ priority 17
     type bigWig
     color 253,174,97
     altColor 253,174,97
+    html ../descriptions/sacCer3/orc2_g2_strand_chipexo_orc2_g2_rep2_neg.html
 
 track reuter2024_fp_mcm_dh_g1
 parent oridb_footprint
@@ -340,6 +370,7 @@ visibility dense
 color 27,120,55
 searchIndex name
 priority 20
+html ../descriptions/sacCer3/reuter2024_fp_mcm_dh_g1.html
 
 track reuter2024_fp_orc_g2
 parent oridb_footprint
@@ -351,6 +382,7 @@ visibility dense
 color 26,82,118
 searchIndex name
 priority 21
+html ../descriptions/sacCer3/reuter2024_fp_orc_g2.html
 
 track reuter2024_fp_orc_nonorigin
 parent oridb_footprint
@@ -362,4 +394,5 @@ visibility dense
 color 103,169,207
 searchIndex name
 priority 22
+html ../descriptions/sacCer3/reuter2024_fp_orc_nonorigin.html
 

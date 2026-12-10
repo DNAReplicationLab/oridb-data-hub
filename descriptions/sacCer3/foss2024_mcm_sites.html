@@ -1,0 +1,24 @@
+<h2>MCM (Foss 2024)</h2>
+<p>MCM2-7 binding sites by ChEC-seq in G1 (Foss et al. 2024), 17,618 single-base sites shaded by rank; OriDB v3 counts the top 500 towards its tiers</p>
+<h3>What it shows</h3>
+<p>From <i>MCM2-7 binding sites by ChEC-seq in G1 (Foss et al. 2024), as deposited on sacCer3</i>. The dataset measures MCM2-7 binding sites (licensing), ranked by abundance; its scales: single-base sites; score is rank-based, 1000 for rank 1 falling to 1 for the last.</p>
+<p><b>Use in OriDB:</b> OriDB v3 registers this list as the licensing dataset foss2024_mcm: a site within its support window counts towards an origin&#x27;s tier when its rank is within the registry&#x27;s cut (rank_max, 500 in release 3.0.0-trial.2.1). Every deposited site is served here; the cut is OriDB&#x27;s choice, not the authors&#x27;.</p>
+<h3>How to read it</h3>
+<p>Features are shaded by score: the darker, the higher. Features can be found by name from the browser's search box.</p>
+<h3>How it was made</h3>
+<p>The authors&#x27; deposited list of ranked MCM binding sites, unchanged in content: each single-base site written as BED with its rank and abundance, and a score from its rank for shading.</p>
+<ul>
+<li>single-base 1-based sites written as 0-based half-open BED intervals</li>
+<li>name Foss2024_MCM_&lt;rank&gt;, score from rank, rank and abundance kept</li>
+</ul>
+<p>Calls: MCM ChEC-seq binding sites called and ranked by the authors. Caveat: rank 1 (chrXII:458,950) lies in the rDNA repeat; a repeat inflates abundance, so the top of the list is not all origins.</p>
+<p>Pipeline: <a href="https://github.com/DNAReplicationLab/oridb-data-hub/tree/main/pipelines/mcmchec-foss2024/convert.py"><code>pipelines/mcmchec-foss2024/convert.py</code></a>.</p>
+<h3>Source and citation</h3>
+<p>Foss EJ, Lichauco C, Gatbonton-Schwager T, Gonske SJ, Lofts B, Lao U, Bedalov A. Identification of 1600 replication origins in S. cerevisiae. eLife 12:RP88087 (2024)<br>
+<a href="https://doi.org/10.7554/eLife.88087">doi:10.7554/eLife.88087</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/38315095/">PMID 38315095</a><br>
+GEO <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE242131">GSE242131</a></p>
+<h3>Files</h3>
+<ul>
+<li><a href="https://dnareplicationlab.github.io/oridb-data-hub/sacCer3/foss2024/mcmchec.sites.bb">foss2024/mcmchec.sites.bb</a> (plain BED: <a href="https://dnareplicationlab.github.io/oridb-data-hub/sacCer3/foss2024/mcmchec.sites.bed">mcmchec.sites.bed</a>)</li>
+</ul>
+<p>The record behind this page: <a href="https://dnareplicationlab.github.io/oridb-data-hub/sacCer3/foss2024/dataset.json"><code>foss2024/dataset.json</code></a>. Every track in the hub is described at <a href="https://v3.oridb.org/datahub.php">https://v3.oridb.org/datahub.php</a>.</p>

@@ -201,6 +201,23 @@ def main():
 
         for s in stanzas:
             name = s.get("track", "<unnamed>")
+            # UCSC truncates a shortLabel beyond 17 characters in the browser's label
+            # column, and what is cut is the "(Author year)" at the end - the part
+            # that says whose data it is. The full citation lives in the longLabel.
+            label = s.get("shortLabel", "")
+            if len(label) > 17:
+                errors.append(f"{name}: shortLabel {label!r} is {len(label)} characters; "
+                              f"UCSC's limit is 17")
+            # Every stanza names a description page, written by bin/make_descriptions.py;
+            # without one, clicking the track in UCSC shows controls and nothing else.
+            if "track" in s:
+                page = s.get("html")
+                if not page:
+                    errors.append(f"{name}: no html setting; regenerate with "
+                                  f"bin/make_trackhub.py")
+                elif not os.path.exists(os.path.join(os.path.dirname(tdb), page)):
+                    errors.append(f"{name}: html {page} does not exist; run "
+                                  f"bin/make_descriptions.py")
             if "parent" in s:
                 parent = s["parent"].split()[0]
                 if parent not in names:

@@ -6,6 +6,7 @@ superTrack on show
 shortLabel OriDB overview
 longLabel OriDB overview: one reference track per measurement type, drawn by default
 priority 0
+html ../descriptions/sacCer3/oridb_overview.html
 
 track ov_origins
 parent oridb_overview
@@ -20,6 +21,7 @@ url https://v3.oridb.org/origin.php?id=$$
 urlLabel OriDB record:
 searchIndex name
 priority 3
+html ../descriptions/sacCer3/ov_origins.html
 
 track ov_elements
 parent oridb_overview
@@ -32,13 +34,14 @@ color 21,70,127
 itemRgb on
 searchIndex name,accession
 priority 3.5
+html ../descriptions/sacCer3/ov_elements.html
 
 track ov_mcm
 parent oridb_overview
 container multiWig
 aggregate solidOverlay
 showSubtrackColorOnUi on
-shortLabel MCM4 strands (Reuter 2024)
+shortLabel MCM (Reuter 2024)
 longLabel MCM2-7 occupancy at licensed origins, from Mcm4-Flag ChIP-exo in G1-arrested cells (Reuter et al. 2024): plus-strand coverage above the axis and minus below, replicate 1; the gap between the two peaks is the protected footprint
 type bigWig
 viewLimits -150:150
@@ -51,6 +54,7 @@ gridDefault off
 maxHeightPixels 100:100:8
 visibility full
 priority 4
+html ../descriptions/sacCer3/ov_mcm.html
 
     track ov_mcm_chipexo_mcm4_g1_rep1_pos
     parent ov_mcm on
@@ -59,6 +63,7 @@ priority 4
     longLabel Mcm4-Flag ChIP-exo, G1 arrest, replicate 1, plus-strand coverage per million mapped reads
     type bigWig
     color 27,120,55
+    html ../descriptions/sacCer3/ov_mcm_chipexo_mcm4_g1_rep1_pos.html
 
     track ov_mcm_chipexo_mcm4_g1_rep1_neg
     parent ov_mcm on
@@ -68,21 +73,26 @@ priority 4
     type bigWig
     color 27,120,55
     altColor 27,120,55
+    html ../descriptions/sacCer3/ov_mcm_chipexo_mcm4_g1_rep1_neg.html
 
 track ov_init
 parent oridb_overview
 bigDataUrl mcguffee2013/okseq.initiation_sites.bb
-shortLabel Init zones (McGuffee 2013)
+shortLabel IZ (McGuffee)
 longLabel Initiation zones called from the Okazaki-fragment initiation signal (McGuffee et al. 2013), shaded by efficiency (OEM)
 type bigBed 8 +
 visibility pack
 color 26,82,118
+useScore 1
+spectrum on
+scoreMin 100
 priority 5
+html ../descriptions/sacCer3/ov_init.html
 
 track ov_fd
 parent oridb_overview
 bigDataUrl mcguffee2013/okseq.directionality.bw
-shortLabel Fork dir (McGuffee 2013)
+shortLabel RFD (McGuffee)
 longLabel Replication fork directionality from Okazaki-fragment strand ratio (McGuffee et al. 2013): +1 all forks rightward, -1 all leftward; an origin is where it rises through zero
 type bigWig
 visibility full
@@ -95,11 +105,12 @@ maxHeightPixels 100:100:8
 yLineOnOff on
 yLineMark 0.0
 priority 6
+html ../descriptions/sacCer3/ov_fd.html
 
 track ov_timing
 parent oridb_overview
 bigDataUrl muller2014/syncseq.trep.bw
-shortLabel Trep (Muller 2014)
+shortLabel Trep (Muller)
 longLabel Replication timing: Trep in minutes from sync-seq (Muller et al. 2014); early replication plots high
 type bigWig
 visibility full
@@ -111,46 +122,54 @@ graphTypeDefault points
 maxHeightPixels 100:100:8
 negateValues on
 priority 7
+html ../descriptions/sacCer3/ov_timing.html
 
 track oridb_annotation
 superTrack on
 shortLabel Genes
 longLabel Reference gene annotation: SGD on S. cerevisiae, PomBase on S. pombe
 priority 1
+html ../descriptions/sacCer3/oridb_annotation.html
 
 track oridb_v3
 superTrack on
 shortLabel OriDB v3 records
 longLabel OriDB v3: origin intervals, origin elements and fragments that failed an ARS assay
 priority 2
+html ../descriptions/sacCer3/oridb_v3.html
 
 track oridb_timing
 superTrack on
-shortLabel Replication timing
+shortLabel Repl. timing
 longLabel Replication timing and copy-number profiles through S phase
 priority 3
+html ../descriptions/sacCer3/oridb_timing.html
 
 track oridb_initiation
 superTrack on
-shortLabel Initiation mapping
+shortLabel Initiation
 longLabel Origin position and efficiency: initiation site and zone mapping
 priority 4
+html ../descriptions/sacCer3/oridb_initiation.html
 
 track oridb_footprint
 superTrack on
-shortLabel Licensing footprints
+shortLabel Licensing
 longLabel Licensing: ORC and MCM2-7 occupancy, footprints and binding sites
 priority 5
+html ../descriptions/sacCer3/oridb_footprint.html
 
 track oridb_forkdir
 superTrack on
 shortLabel Fork direction
 longLabel Fork direction and polymerase usage: Okazaki fragments, ribonucleotide mapping, strand asymmetry
 priority 6
+html ../descriptions/sacCer3/oridb_forkdir.html
 
 track oridb_pausing
 superTrack on
-shortLabel Pausing, termination
+shortLabel Termination
 longLabel Fork position, pausing and replication termination
 priority 7
+html ../descriptions/sacCer3/oridb_pausing.html
 

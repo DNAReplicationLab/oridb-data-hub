@@ -1,0 +1,19 @@
+<h2>ORC-only (Reuter)</h2>
+<p>ORC footprints that Reuter et al. (2024) annotate as non-origin sites, 242: ORC bound with no MCM2-7 loaded</p>
+<h3>What it shows</h3>
+<p>From <i>ORC and MCM2-7 ChIP-exo in G1 and G2 arrest (Reuter et al. 2024), as deposited on sacCer3</i>. The dataset measures Orc2 and Mcm4 occupancy by ChIP-exo; its scales: combined tracks: CPM with reads extended to ~209 bp, genome-wide mean 17.1 in every sample; strand tracks: coverage per million mapped reads at the 50 bp read length, about 4.2x lower in height for that reason.</p>
+<h3>How to read it</h3>
+<p>Features can be found by name from the browser's search box.</p>
+<h3>How it was made</h3>
+<p>Combined tracks are the authors&#x27; deposited bigWigs, unchanged; strand tracks are the authors&#x27; deposited strand files rescaled to coverage per million mapped reads; the footprint call sets are the paper&#x27;s published tables, as transcribed by OriDB.</p>
+<p>Calls: footprints published with the paper: MCM2-7 double hexamers in G1, ORC in G2, and ORC at sites the authors annotate as non-origins. Caveat: indexed on the OriDB origin list rather than called genome-wide, so the absence of a footprint is not evidence against a site; transcribed from the paper&#x27;s tables, with no conversion code committed.</p>
+<p>Pipeline: <a href="https://github.com/DNAReplicationLab/oridb-data-hub/tree/main/pipelines/chipexo-reuter2024"><code>pipelines/chipexo-reuter2024</code></a>.</p>
+<h3>Source and citation</h3>
+<p>Reuter LM, Khadayate SP, Mossler A, Liebl K, Faull SV, Karimi MM, Speck C. MCM2-7 loading-dependent ORC release ensures genome-wide origin licensing. Nat Commun 15:7306 (2024)<br>
+<a href="https://doi.org/10.1038/s41467-024-51538-9">doi:10.1038/s41467-024-51538-9</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/39181881/">PMID 39181881</a><br>
+GEO <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE240779">GSE240779</a>, <a href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE173527">GSE173527</a></p>
+<h3>Files</h3>
+<ul>
+<li><a href="https://dnareplicationlab.github.io/oridb-data-hub/sacCer3/reuter2024/chipexo.footprints.orc_nonorigin.bb">reuter2024/chipexo.footprints.orc_nonorigin.bb</a> (plain BED: <a href="https://dnareplicationlab.github.io/oridb-data-hub/sacCer3/reuter2024/chipexo.footprints.orc_nonorigin.bed">chipexo.footprints.orc_nonorigin.bed</a>)</li>
+</ul>
+<p>The record behind this page: <a href="https://dnareplicationlab.github.io/oridb-data-hub/sacCer3/reuter2024/dataset.json"><code>reuter2024/dataset.json</code></a>. Every track in the hub is described at <a href="https://v3.oridb.org/datahub.php">https://v3.oridb.org/datahub.php</a>.</p>

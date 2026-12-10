@@ -21,8 +21,30 @@ to, so adding a dataset still never edits another dataset's configuration. Every
 is closed by default (`superTrack on`) except the overview, which carries `show`: that is
 what keeps the number of tracks drawn on first load independent of how many datasets the
 hub holds.
+
+Every stanza carries an `html` setting naming its description page,
+descriptions/<genome>/<track>.html at the top of the hub. The pages themselves are
+written by bin/make_descriptions.py from each dataset's dataset.json, so the setting is
+added here by rule and a regenerated trackDb never loses it.
+
+A container of ONE file is not a comparison, and UCSC rejects it ("multiWigs must have
+more than one subtrack"), so it is rendered as a stand-alone bigWig track under the
+container's id, with the container's labels, scale and colour.
 """
 import argparse, json, os, shutil, sys
+
+
+GENOME = None   # the assembly being rendered, set in main()
+
+
+def html_setting(track):
+    """The description page every stanza points at, written by bin/make_descriptions.py.
+
+    The pages live outside the genome directory, in descriptions/<genome>/, because every
+    directory under <genome>/ is a dataset to the CI loop and to oridb-v3's release.sh.
+    Like bigDataUrl, the path is relative to the genome's trackDb.txt.
+    """
+    return f"html ../descriptions/{GENOME}/{track}.html"
 
 
 def render(dataset, spec, section_ids=()):
@@ -44,6 +66,9 @@ def render(dataset, spec, section_ids=()):
 
     for c in spec["containers"]:
         parent = f"{dataset}_{c['id']}"
+        if len(c["tracks"]) == 1:
+            out.append(render_single(dataset, c, section_of(c)))
+            continue
         # maxHeightPixels is max:default:min - the MIDDLE value is the height actually
         # drawn. A default of 32 renders a track a third of its usable size, which is
         # the usual reason a signal track looks cramped.
@@ -87,6 +112,7 @@ def render(dataset, spec, section_ids=()):
             f"maxHeightPixels {c.get('maxHeightPixels', '100:100:8')}",
             "visibility full",
             f"priority {c.get('priority', 10)}",
+            html_setting(parent),
             "",
         ]
         out.append("\n".join(lines) + "\n")
@@ -108,6 +134,7 @@ def render(dataset, spec, section_ids=()):
             if t.get("altColor"):
                 # Negated wiggles are drawn in altColor, not color.
                 sub.append(f"    altColor {t['altColor']}")
+            sub.append("    " + html_setting(name))
             out.append("\n".join(sub) + "\n\n")
 
     # Standalone tracks: anything that is not a signal profile to be overlaid.
@@ -130,9 +157,56 @@ def render(dataset, spec, section_ids=()):
             if t.get("scoreMin") is not None:
                 lines.append(f"scoreMin {t['scoreMin']}")
         lines += feature_track_options(t)
-        lines += [f"priority {t.get('priority', 10)}", ""]
+        lines += [f"priority {t.get('priority', 10)}", html_setting(f"{dataset}_{t['id']}"), ""]
         out.append("\n".join(lines) + "\n")
     return "".join(out)
+
+
+def render_single(dataset, c, parent):
+    """A one-file container, as the stand-alone bigWig track it really is.
+
+    The track takes the container's name, labels and display settings, and the colour
+    of its one file. A multiWig of one draws exactly this, but UCSC's hubCheck rejects
+    it, and the browser's track controls then offer an overlay of nothing.
+    """
+    t = c["tracks"][0]
+    auto = c.get("autoScale", "off")
+    if auto not in ("off", "on"):
+        sys.exit(f"{dataset}: container '{c['id']}' holds one file, so it is a stand-alone "
+                 f"track and takes autoScale off or on, not {auto!r}")
+    name = f"{dataset}_{c['id']}"
+    lines = [
+        f"track {name}",
+        f"parent {parent}",
+        f"bigDataUrl {dataset}/{t['file']}",
+        f"shortLabel {c['shortLabel']}",
+        f"longLabel {c['longLabel']}",
+        "type bigWig",
+        f"color {t['color']}",
+    ]
+    if t.get("altColor"):
+        lines.append(f"altColor {t['altColor']}")
+    lines += [
+        f"viewLimits {c['viewLimits']}",
+        f"autoScale {auto}",
+        "alwaysZero " + ("on" if auto != "off" else "off"),
+        f"graphTypeDefault {c.get('graphType', 'bar')}",
+    ]
+    if c.get("negateValues"):
+        lines.append("negateValues on")
+    if c.get("yLineMark") is not None:
+        lines += ["yLineOnOff on", f"yLineMark {c['yLineMark']}"]
+    else:
+        lines.append("yLineOnOff off")
+    lines += [
+        "gridDefault off",
+        f"maxHeightPixels {c.get('maxHeightPixels', '100:100:8')}",
+        "visibility full",
+        f"priority {c.get('priority', 10)}",
+        html_setting(name),
+        "",
+    ]
+    return "\n".join(lines) + "\n"
 
 
 
@@ -243,7 +317,7 @@ def render_overview_container(t, overview_id):
     lines += ["gridDefault off",
               f"maxHeightPixels {t.get('maxHeightPixels', '100:100:8')}",
               f"visibility {t.get('visibility', 'full')}",
-              f"priority {t.get('priority', 10)}", "", ""]
+              f"priority {t.get('priority', 10)}", html_setting(t['id']), "", ""]
     out = ["\n".join(lines)]
     for f in t["files"]:
         sub = [f"    track {t['id']}_{os.path.basename(f['file'])[:-3].replace('.', '_')}",
@@ -257,6 +331,7 @@ def render_overview_container(t, overview_id):
             # UCSC draws values below the axis in altColor, so a minus-strand
             # subtrack without it comes out in the default colour, not its own.
             sub.append(f"    altColor {f['altColor']}")
+        sub.append("    " + html_setting(sub[0].split()[1]))
         out.append("\n".join(sub) + "\n\n")
     return "".join(out)
 
@@ -283,7 +358,7 @@ def render_sections(sections, used, datasets=(), group=False, genome=None):
     # groups for an assembly it does not host, so the track controls come up empty.
     if group:
         overview.append(f"group oridb_{ov['id']}")
-    overview += [f"priority {ov.get('priority', 0)}", "", ""]
+    overview += [f"priority {ov.get('priority', 0)}", html_setting(f"oridb_{ov['id']}"), "", ""]
     out.append("\n".join(overview))
 
     for t in ov["tracks"]:
@@ -333,8 +408,15 @@ def render_sections(sections, used, datasets=(), group=False, genome=None):
             lines.append("negateValues on")
         if t.get("yLineMark") is not None:
             lines += ["yLineOnOff on", f"yLineMark {t['yLineMark']}"]
+        if t.get("spectrum"):
+            # As for a dataset's own call set: shade each feature by its score. The
+            # overview copy of a call set used to drop this, so the same calls were
+            # shaded in their section and flat in the default view.
+            lines += ["useScore 1", "spectrum on"]
+            if t.get("scoreMin") is not None:
+                lines.append(f"scoreMin {t['scoreMin']}")
         lines += feature_track_options(t)
-        lines += [f"priority {t.get('priority', 10)}", "", ""]
+        lines += [f"priority {t.get('priority', 10)}", html_setting(t["id"]), "", ""]
         out.append("\n".join(lines))
 
     for s in sorted(sections["sections"], key=lambda x: x.get("priority", 99)):
@@ -348,7 +430,7 @@ def render_sections(sections, used, datasets=(), group=False, genome=None):
         ]
         if group:
             stanza.append(f"group oridb_{s['id']}")
-        stanza += [f"priority {s.get('priority', 99)}", "", ""]
+        stanza += [f"priority {s.get('priority', 99)}", html_setting(f"oridb_{s['id']}"), "", ""]
         out.append("\n".join(stanza))
     return "".join(out)
 
@@ -409,6 +491,8 @@ def main():
         print(f"starter spec written to {a.spec} - edit it, then re-run without --init")
         return
 
+    global GENOME
+    GENOME = a.genome
     spec = json.load(open(a.spec))
     sections_path = a.sections if os.path.isabs(a.sections) else os.path.join(a.hub_root, a.sections)
     if not os.path.exists(sections_path):

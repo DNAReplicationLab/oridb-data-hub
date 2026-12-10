@@ -38,9 +38,27 @@ python3 bin/make_trackhub.py \
     --dataset-json /path/to/dataset.json
 ```
 
-Every container is rendered as a `multiWig` `solidOverlay`, because overlaying the
-profiles being compared is what makes a difference visible — stacked rows leave the eye
-to do a subtraction it cannot do.
+Every container of two or more files is rendered as a `multiWig` `solidOverlay`, because
+overlaying the profiles being compared is what makes a difference visible — stacked rows
+leave the eye to do a subtraction it cannot do. A container of one file is rendered as a
+stand-alone bigWig track under the container's id: UCSC's `hubCheck` rejects a multiWig
+with one subtrack.
+
+**Labels.** A `shortLabel` is at most 17 characters, UCSC's limit; `bin/validate_hub.py`
+fails a longer one. A container or stand-alone track reads `<what> (<first author>
+<year>)`, dropping the year where it does not fit (`RFD (McGuffee)`, `Trep (Muller)`);
+a subtrack carries no citation, because its container names the study. The full
+citation and the reading convention go in the `longLabel`.
+
+**Fork direction.** Every fork-direction profile in the hub is RFD, rightward minus
+leftward forks over all forks, -1 to +1, so that an origin is where the profile rises
+through zero in both species. A source that publishes another quantity (the leftward
+fraction L, say) is converted in its pipeline (RFD = 1 - 2L), not relabelled.
+
+**`dataset.json`** should carry, besides the source and provenance, a one-sentence
+`processing` key saying what was done to the deposited files ("copied as deposited",
+"re-analysed from the reads", ...). The Data hub page on oridb.org and the description
+pages print it rather than guess.
 
 ## Call sets
 
@@ -151,14 +169,24 @@ its own min and max looks dramatic and compares badly with the track above it; a
 scale the reader can interpret — unreplicated to fully replicated — compares directly with
 every other dataset in the hub.
 
-## 5. Validate and commit
+## 5. Write the description pages, validate and commit
+
+Every stanza carries `html ../descriptions/<genome>/<track>.html`, added by
+`make_trackhub.py`. The
+pages, and the hub's own `description.html`, are generated from the trackDb chain and each
+`dataset.json`:
 
 ```bash
+python3 bin/make_descriptions.py --hub-root .
 python3 bin/validate_hub.py --hub-root . --chrom-sizes sacCer3.chrom.sizes
 git add sacCer3/<dataset> sacCer3/trackDb.txt sacCer3/sections.trackDb.txt \
-        docs/containers_<dataset>.json
+        descriptions/sacCer3 description.html docs/containers_<dataset>.json
 git commit -m "Add <dataset>"
 ```
+
+CI regenerates both the trackDb and the pages and fails if either differs from what is
+committed. Re-run `make_descriptions.py` whenever a `dataset.json` changes, including
+`oridb_v3/dataset.json` after an OriDB release.
 
 ## Adding a new assembly
 
