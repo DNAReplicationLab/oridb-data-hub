@@ -4,8 +4,9 @@
   "organism": "Schizosaccharomyces pombe",
   "assembly": "ASM294v2",
   "bin_size_bp": 1000,
-  "measurement": "replication timing, fork direction, termination and origin efficiency",
+  "measurement": "modelled replication timing, fork direction, termination and origin efficiency",
   "scale": "see each track; the units differ between them",
+  "processing": "the authors' series-level derived profiles from GEO, sequences renamed and clipped to the chromosome ends; fork direction converted from the leftward fraction to RFD (1 - 2L); values otherwise as published",
   "source": {
     "doi": "10.1038/nsmb.2962",
     "pubmed": "25664722",
@@ -25,7 +26,8 @@
     "pipeline_revision": null,
     "transformations": [
       "sequences renamed chr1/chr2/chr3 -> I/II/III",
-      "intervals clipped to the chromosome end; intervals starting past it dropped"
+      "intervals clipped to the chromosome end; intervals starting past it dropped",
+      "fork direction converted from the leftward fraction L to RFD = 1 - 2L, the sign convention of every fork-direction track in the hub"
     ]
   },
   "tracks": {
@@ -34,7 +36,7 @@
       "clipped_to_chromosome_end": 1,
       "dropped_past_chromosome_end": 0,
       "source_file": "GSE62108_PU-seq_Trep.wig.gz",
-      "measurement": "replication timing, Trep in minutes after release",
+      "measurement": "modelled replication time (Trep) calculated from Pu-seq fork directions in an asynchronous culture; not a measured time course",
       "bin_size_bp": 1000,
       "value_min": 24.158,
       "value_max": 56.386,
@@ -46,12 +48,12 @@
       "clipped_to_chromosome_end": 3,
       "dropped_past_chromosome_end": 1,
       "source_file": "GSE62108_PU-seq_leftward_moving_fork.wig.gz",
-      "measurement": "fraction of forks moving leftward, 0 to 1",
+      "measurement": "replication fork directionality (RFD), rightward minus leftward forks over all forks, -1 to +1; converted from the published leftward fraction L as 1 - 2L",
       "bin_size_bp": 1000,
-      "value_min": 0.063,
-      "value_max": 0.939,
-      "track": "puseq.leftward_fork.bw",
-      "bytes": 151410
+      "value_min": -0.878,
+      "value_max": 0.874,
+      "track": "puseq.rfd.bw",
+      "bytes": 149539
     },
     "termination": {
       "intervals": 41860,

@@ -4,8 +4,9 @@
   "organism": "Saccharomyces cerevisiae",
   "assembly": "sacCer3",
   "bin_size_bp": 1000,
-  "measurement": "relative DNA copy number (replication timing)",
-  "scale": "1 = unreplicated, 2 = fully replicated",
+  "measurement": "relative DNA copy number through S phase (replication timing), and the median replication time (Trep) and its local minima derived from the sync-seq time course",
+  "scale": "copy-number tracks: 1 = unreplicated, 2 = fully replicated; Trep: minutes after release from alpha-factor arrest; Trep minima: features",
+  "processing": "re-analysed from the archive reads (18 runs) by this project's replication-timing-nf pipeline on sacCer3: replicating over non-replicating read counts in 1 kb bins, scaled to 1-2 copies and smoothed; Trep and its local minima derived from the sync-seq time course",
   "source": {
     "doi": "10.1093/nar/gkt878",
     "pubmed": "24089142",

@@ -6,6 +6,7 @@
   "bin_size_bp": 1,
   "measurement": "Orc2 and Mcm4 occupancy by ChIP-exo",
   "scale": "combined tracks: CPM with reads extended to ~209 bp, genome-wide mean 17.1 in every sample; strand tracks: coverage per million mapped reads at the 50 bp read length, about 4.2x lower in height for that reason",
+  "processing": "combined tracks are the authors' deposited bigWigs, unchanged; strand tracks are the authors' deposited strand files rescaled to coverage per million mapped reads; the footprint call sets are the paper's published tables, as transcribed by OriDB",
   "source": {
     "doi": "10.1038/s41467-024-51538-9",
     "pubmed": "39181881",
@@ -192,5 +193,39 @@
       "strand_scale_factor": 0.328741,
       "strand_transformation": "raw read coverage multiplied by 0.328741 = 1e6 / 3041907 mapped reads (both strands, from sum|coverage|/50); divide by this factor to recover the deposited integers"
     }
-  ]
+  ],
+  "calls": {
+    "file": "chipexo.footprints.mcm_dh_g1.bb",
+    "definition": "footprints published with the paper: MCM2-7 double hexamers in G1, ORC in G2, and ORC at sites the authors annotate as non-origins",
+    "caveat": "indexed on the OriDB origin list rather than called genome-wide, so the absence of a footprint is not evidence against a site; transcribed from the paper's tables, with no conversion code committed",
+    "source": "https://raw.githubusercontent.com/DNAReplicationLab/oridb-v3/a8494f72a343e93c40770b5a34ee2b10413de981/reference/calls/reuter2024_footprints.bed",
+    "source_sha256": "86185ce3ba0f00e4cdd2d187afb3c2ca7c6e62edfee9b66f4c5879651af30527",
+    "pipeline": "pipelines/chipexo-reuter2024/footprints.py",
+    "files": [
+      {
+        "file": "chipexo.footprints.mcm_dh_g1.bb",
+        "plain_bed": "chipexo.footprints.mcm_dh_g1.bed",
+        "class": "MCM2-7_DH_G1",
+        "what": "MCM2-7 double-hexamer footprints in G1",
+        "features": 308,
+        "bytes": 70577
+      },
+      {
+        "file": "chipexo.footprints.orc_g2.bb",
+        "plain_bed": "chipexo.footprints.orc_g2.bed",
+        "class": "ORC_G2",
+        "what": "ORC footprints in G2",
+        "features": 323,
+        "bytes": 58641
+      },
+      {
+        "file": "chipexo.footprints.orc_nonorigin.bb",
+        "plain_bed": "chipexo.footprints.orc_nonorigin.bed",
+        "class": "ORC_non_origin",
+        "what": "ORC footprints the authors annotate as non-origin sites",
+        "features": 242,
+        "bytes": 43331
+      }
+    ]
+  }
 }

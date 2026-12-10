@@ -6,8 +6,8 @@ parent oridb_timing
 container multiWig
 aggregate solidOverlay
 showSubtrackColorOnUi on
-shortLabel Trep (Daigaku 2015)
-longLabel Replication timing: Trep in minutes from polymerase usage (Daigaku et al. 2015); early replication plots high
+shortLabel Timing (Daigaku)
+longLabel Modelled replication time (Trep) calculated from Pu-seq fork directions in an asynchronous culture (Daigaku et al. 2015), not a measured time course; early replication plots high
 type bigWig
 viewLimits -60:-20
 autoScale off
@@ -23,8 +23,8 @@ priority 10
     track trep_puseq_trep
     parent daigaku2015_trep on
     bigDataUrl daigaku2015/puseq.trep.bw
-    shortLabel Trep (Pu-seq)
-    longLabel Trep in minutes after release, 1 kb bins (Daigaku et al. 2015)
+    shortLabel Modelled Trep
+    longLabel Trep modelled from polymerase-usage fork directions, 1 kb bins (Daigaku et al. 2015)
     type bigWig
     color 106,61,154
 
@@ -33,25 +33,25 @@ parent oridb_forkdir
 container multiWig
 aggregate solidOverlay
 showSubtrackColorOnUi on
-shortLabel Fork dir (Daigaku 2015)
-longLabel Fraction of forks moving leftward, from polymerase usage (Daigaku et al. 2015); 0.5 is no net direction
+shortLabel RFD (Daigaku)
+longLabel Replication fork directionality from polymerase usage (Daigaku et al. 2015): +1 all forks rightward, -1 all leftward; an origin is where it rises through zero
 type bigWig
-viewLimits 0:1
+viewLimits -1:1
 autoScale off
 alwaysZero off
 graphTypeDefault bar
 yLineOnOff on
-yLineMark 0.5
+yLineMark 0.0
 gridDefault off
 maxHeightPixels 100:100:8
 visibility full
 priority 10
 
-    track forkdir_puseq_leftward_fork
+    track forkdir_puseq_rfd
     parent daigaku2015_forkdir on
-    bigDataUrl daigaku2015/puseq.leftward_fork.bw
-    shortLabel Leftward forks
-    longLabel Fraction of replication forks moving leftward, 1 kb bins (Daigaku et al. 2015)
+    bigDataUrl daigaku2015/puseq.rfd.bw
+    shortLabel RFD
+    longLabel Fork directionality, rightward minus leftward over all forks, 1 kb bins; converted from the published leftward fraction L as 1 - 2L (Daigaku et al. 2015)
     type bigWig
     color 26,82,118
 
@@ -60,7 +60,7 @@ parent oridb_pausing
 container multiWig
 aggregate solidOverlay
 showSubtrackColorOnUi on
-shortLabel Termination (Daigaku 2015)
+shortLabel Term. (Daigaku)
 longLabel Percentage of termination events, from polymerase usage (Daigaku et al. 2015); published as a 1 kb window every 300 bp and drawn in 300 bp bins at the window centre
 type bigWig
 viewLimits 0:14
@@ -84,8 +84,8 @@ priority 10
 track daigaku2015_origins
 parent oridb_initiation
 bigDataUrl daigaku2015/puseq.origins.bb
-shortLabel Origins (Daigaku 2015)
-longLabel Origin calls with firing efficiency from polymerase usage (Daigaku et al. 2015); shaded by efficiency, 0.07 to 83.8 per cent
+shortLabel Origins (Daigaku)
+longLabel Pu-seq origin calls (Daigaku et al. 2015), not OriDB records: shaded by firing efficiency, 0.07 to 83.8 per cent of cells
 type bigBed 6 +
 visibility pack
 color 26,82,118

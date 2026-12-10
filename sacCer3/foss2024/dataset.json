@@ -1,0 +1,49 @@
+{
+  "dataset_id": "foss2024-saccer3",
+  "title": "MCM2-7 binding sites by ChEC-seq in G1 (Foss et al. 2024), as deposited on sacCer3",
+  "organism": "Saccharomyces cerevisiae",
+  "assembly": "sacCer3",
+  "bin_size_bp": null,
+  "measurement": "MCM2-7 binding sites (licensing), ranked by abundance",
+  "scale": "single-base sites; score is rank-based, 1000 for rank 1 falling to 1 for the last",
+  "processing": "the authors' deposited list of ranked MCM binding sites, unchanged in content: each single-base site written as BED with its rank and abundance, and a score from its rank for shading",
+  "use_in_oridb": "OriDB v3 registers this list as the licensing dataset foss2024_mcm: a site within its support window counts towards an origin's tier when its rank is within the registry's cut (rank_max, 500 in release 3.0.0-trial.2.1). Every deposited site is served here; the cut is OriDB's choice, not the authors'.",
+  "source": {
+    "doi": "10.7554/eLife.88087",
+    "pubmed": "38315095",
+    "citation": "Foss EJ, Lichauco C, Gatbonton-Schwager T, Gonske SJ, Lofts B, Lao U, Bedalov A. Identification of 1600 replication origins in S. cerevisiae. eLife 12:RP88087 (2024)",
+    "archive_series": [
+      "GSE242131"
+    ],
+    "files_used": [
+      "GSE242131_17618_CMBSs_chr_coord_rank_082923_1.txt.gz"
+    ],
+    "files_sha256": {
+      "GSE242131_17618_CMBSs_chr_coord_rank_082923_1.txt.gz": "6416f51a80e17ad4f6d90a8bff9c567b90ddc2c5bcdf307742cded45bb4a62b0"
+    }
+  },
+  "provenance": {
+    "pipeline": "pipelines/mcmchec-foss2024/convert.py",
+    "pipeline_revision": null,
+    "transformations": [
+      "single-base 1-based sites written as 0-based half-open BED intervals",
+      "name Foss2024_MCM_<rank>, score from rank, rank and abundance kept"
+    ],
+    "identity": "mcmchec.sites.bed is byte-identical to oridb-v3 reference/calls/foss2024_mcm_sites.bed"
+  },
+  "calls": {
+    "file": "mcmchec.sites.bb",
+    "n": 17618,
+    "definition": "MCM ChEC-seq binding sites called and ranked by the authors",
+    "caveat": "rank 1 (chrXII:458,950) lies in the rDNA repeat; a repeat inflates abundance, so the top of the list is not all origins"
+  },
+  "tracks": [
+    {
+      "file": "mcmchec.sites.bb",
+      "plain_bed": "mcmchec.sites.bed",
+      "autosql": "mcmChecSites.as",
+      "features": 17618,
+      "bytes": 1250974
+    }
+  ]
+}

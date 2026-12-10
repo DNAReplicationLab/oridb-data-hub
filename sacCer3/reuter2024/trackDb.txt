@@ -330,3 +330,36 @@ priority 17
     color 253,174,97
     altColor 253,174,97
 
+track reuter2024_fp_mcm_dh_g1
+parent oridb_footprint
+bigDataUrl reuter2024/chipexo.footprints.mcm_dh_g1.bb
+shortLabel MCM fp (Reuter)
+longLabel MCM2-7 double-hexamer footprints in G1 published by Reuter et al. (2024), 308; indexed on OriDB's origin list, so a missing footprint is not evidence against a site
+type bigBed 6 +
+visibility dense
+color 27,120,55
+searchIndex name
+priority 20
+
+track reuter2024_fp_orc_g2
+parent oridb_footprint
+bigDataUrl reuter2024/chipexo.footprints.orc_g2.bb
+shortLabel ORC fp (Reuter)
+longLabel ORC footprints in G2 published by Reuter et al. (2024), 323; indexed on OriDB's origin list
+type bigBed 6 +
+visibility dense
+color 26,82,118
+searchIndex name
+priority 21
+
+track reuter2024_fp_orc_nonorigin
+parent oridb_footprint
+bigDataUrl reuter2024/chipexo.footprints.orc_nonorigin.bb
+shortLabel ORC-only (Reuter)
+longLabel ORC footprints that Reuter et al. (2024) annotate as non-origin sites, 242: ORC bound with no MCM2-7 loaded
+type bigBed 6 +
+visibility dense
+color 103,169,207
+searchIndex name
+priority 22
+

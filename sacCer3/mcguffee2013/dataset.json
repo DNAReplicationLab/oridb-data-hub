@@ -6,6 +6,7 @@
   "bin_size_bp": 250,
   "measurement": "replication fork directionality and initiation site mapping",
   "scale": "fork directionality -1 (leftward forks) to +1 (rightward forks); OEM 0 to 1",
+  "processing": "re-analysed from the archive reads (2 wild-type runs) by this hub's pipeline: Okazaki-fragment 5' ends counted per strand in 250 bp bins on sacCer3, fork directionality, its derivative and OEM computed, and initiation zones called; the authors' own tracks were used only to validate",
   "source": {
     "doi": "10.1016/j.molcel.2013.03.004",
     "pubmed": "23562327",

@@ -3,6 +3,7 @@
 # directories present.
 
 include sections.trackDb.txt
+include foss2024/trackDb.txt
 include liu2023/trackDb.txt
 include mcguffee2013/trackDb.txt
 include muller2014/trackDb.txt

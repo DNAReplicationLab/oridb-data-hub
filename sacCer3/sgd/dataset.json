@@ -6,6 +6,7 @@
   "bin_size_bp": null,
   "measurement": "reference gene annotation, not a measurement",
   "scale": "features, not a signal",
+  "processing": "SGD's chromosomal-feature GFF (R64-4-1) converted to bigBed on sacCer3, with chrmt renamed chrM; sequence lengths checked against the assembly",
   "source": {
     "archive_series": [],
     "url": "https://downloads.yeastgenome.org/curation/chromosomal_feature/saccharomyces_cerevisiae.gff.gz",

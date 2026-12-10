@@ -1,0 +1,22 @@
+{
+  "dataset": "foss2024",
+  "genome": "sacCer3",
+  "note": "MCM2-7 binding sites from ChEC-seq in G1 (Foss et al. 2024), the 17,618 ranked sites the authors deposited in GSE242131, served by pipelines/mcmchec-foss2024/convert.py. A call set, so a feature track: each site is one base, shaded by rank. OriDB v3 counts the top of this list towards its tiers (registry foss2024_mcm); every deposited site is served, because the cut is OriDB's choice and may change. Not in the overview: the overview's licensing track is the Reuter 2024 MCM signal.",
+  "section": "footprint",
+  "containers": [],
+  "tracks": [
+    {
+      "id": "mcm_sites",
+      "file": "mcmchec.sites.bb",
+      "type": "bigBed 8 +",
+      "shortLabel": "MCM (Foss 2024)",
+      "longLabel": "MCM2-7 binding sites by ChEC-seq in G1 (Foss et al. 2024), 17,618 single-base sites shaded by rank; OriDB v3 counts the top 500 towards its tiers",
+      "visibility": "dense",
+      "color": "27,120,55",
+      "spectrum": true,
+      "searchIndex": "name",
+      "priority": 1,
+      "scoreMin": 100
+    }
+  ]
+}

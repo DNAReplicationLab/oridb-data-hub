@@ -103,6 +103,14 @@ CONDITIONS = [('mcm4_g1', 'Mcm4-Flag, G1 arrest'),
               ('orc2_g2', 'Orc2-Flag, G2 arrest')]
 
 
+# One sentence saying what was done to the deposited files, read by
+# bin/make_descriptions.py and by oridb-v3's bin/build_datahub.php.
+PROCESSING = ("combined tracks are the authors' deposited bigWigs, unchanged; strand tracks "
+              "are the authors' deposited strand files rescaled to coverage per million "
+              "mapped reads; the footprint call sets are the paper's published tables, as "
+              'transcribed by OriDB')
+
+
 def fetch(gsm, basename, raw_dir):
     """Download one supplementary file, with the back-off GEO's FTP host needs.
 
@@ -264,6 +272,7 @@ def main():
         'scale': ('combined tracks: CPM with reads extended to ~209 bp, genome-wide mean '
                   '17.1 in every sample; strand tracks: coverage per million mapped reads '
                   'at the 50 bp read length, about 4.2x lower in height for that reason'),
+        'processing': PROCESSING,
         'source': {
             'doi': '10.1038/s41467-024-51538-9',
             'pubmed': '39181881',
@@ -305,6 +314,13 @@ def main():
         },
         'samples': records,
     }
+    # The footprint call sets are written into the same record by footprints.py, which
+    # needs none of the downloads above; a re-run of this script keeps what it wrote.
+    previous = os.path.join(out_dir, 'dataset.json')
+    if os.path.exists(previous):
+        kept = json.load(open(previous)).get('calls')
+        if kept is not None:
+            dataset['calls'] = kept
     with open(os.path.join(out_dir, 'dataset.json'), 'w') as f:
         json.dump(dataset, f, indent=2)
         f.write('\n')

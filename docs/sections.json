@@ -67,9 +67,9 @@
       {
         "id": "ov_sp_mcm",
         "dataset": "foss2021",
-        "file": "mcm2chec.hu_rep1.all.bw",
-        "shortLabel": "Mcm2 ChEC (Foss 2021)",
-        "longLabel": "MCM2-7 occupancy by chromatin endogenous cleavage in hydroxyurea (Foss et al. 2021); 1 is average coverage",
+        "file": "mcm2chec.g1_rep1.all.bw",
+        "shortLabel": "MCM (Foss 2021)",
+        "longLabel": "MCM2-7 occupancy by chromatin endogenous cleavage in G1-arrested cells, where the helicase is loaded (Foss et al. 2021); 1 is average coverage",
         "type": "bigWig",
         "visibility": "full",
         "color": "27,120,55",
@@ -85,15 +85,17 @@
         "shortLabel": "Init zones (McGuffee 2013)",
         "color": "26,82,118",
         "visibility": "pack",
-        "longLabel": "Initiation zones called from the Okazaki-fragment initiation signal (McGuffee et al. 2013)",
-        "priority": 5
+        "longLabel": "Initiation zones called from the Okazaki-fragment initiation signal (McGuffee et al. 2013), shaded by efficiency (OEM)",
+        "priority": 5,
+        "spectrum": true,
+        "scoreMin": 100
       },
       {
         "id": "ov_sp_init",
         "dataset": "daigaku2015",
         "file": "puseq.origins.bb",
-        "shortLabel": "Origins (Daigaku 2015)",
-        "longLabel": "Origin calls with firing efficiency from polymerase usage (Daigaku et al. 2015)",
+        "shortLabel": "Origins (Daigaku)",
+        "longLabel": "Pu-seq origin calls (Daigaku et al. 2015), not OriDB records: shaded by firing efficiency",
         "type": "bigBed 6 +",
         "visibility": "pack",
         "color": "26,82,118",
@@ -108,7 +110,7 @@
         "type": "bigWig",
         "shortLabel": "Fork dir (McGuffee 2013)",
         "color": "26,82,118",
-        "longLabel": "Replication fork directionality from Okazaki fragment strand ratio (McGuffee et al. 2013)",
+        "longLabel": "Replication fork directionality from Okazaki-fragment strand ratio (McGuffee et al. 2013): +1 all forks rightward, -1 all leftward; an origin is where it rises through zero",
         "viewLimits": "-1:1",
         "yLineMark": 0.0,
         "graphType": "bar",
@@ -118,14 +120,14 @@
       {
         "id": "ov_sp_fd",
         "dataset": "daigaku2015",
-        "file": "puseq.leftward_fork.bw",
-        "shortLabel": "Fork dir (Daigaku 2015)",
-        "longLabel": "Fraction of forks moving leftward, from polymerase usage (Daigaku et al. 2015)",
+        "file": "puseq.rfd.bw",
+        "shortLabel": "RFD (Daigaku)",
+        "longLabel": "Replication fork directionality from polymerase usage (Daigaku et al. 2015): +1 all forks rightward, -1 all leftward; an origin is where it rises through zero",
         "type": "bigWig",
         "visibility": "full",
         "color": "26,82,118",
-        "viewLimits": "0:1",
-        "yLineMark": 0.5,
+        "viewLimits": "-1:1",
+        "yLineMark": 0.0,
         "graphType": "bar",
         "priority": 6
       },
@@ -133,8 +135,8 @@
         "id": "ov_sp_timing",
         "dataset": "daigaku2015",
         "file": "puseq.trep.bw",
-        "shortLabel": "Trep (Daigaku 2015)",
-        "longLabel": "Replication timing: Trep in minutes from polymerase usage (Daigaku et al. 2015); early replication plots high",
+        "shortLabel": "Timing (Daigaku)",
+        "longLabel": "Modelled replication time from Pu-seq fork directions in an asynchronous culture (Daigaku et al. 2015), not a measured time course; early replication plots high",
         "type": "bigWig",
         "visibility": "full",
         "color": "106,61,154",
@@ -164,7 +166,7 @@
       "id": "annotation",
       "shortLabel": "Genes",
       "priority": 1,
-      "longLabel": "Reference gene annotation: protein-coding and tRNA genes from SGD"
+      "longLabel": "Reference gene annotation: SGD on S. cerevisiae, PomBase on S. pombe"
     },
     {
       "id": "v3",
@@ -188,7 +190,7 @@
       "id": "footprint",
       "shortLabel": "Licensing footprints",
       "priority": 5,
-      "longLabel": "ORC and MCM2-7 occupancy, replisome protein footprints"
+      "longLabel": "Licensing: ORC and MCM2-7 occupancy, footprints and binding sites"
     },
     {
       "id": "forkdir",

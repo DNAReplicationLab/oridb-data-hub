@@ -1,0 +1,33 @@
+{
+  "dataset": "pombase",
+  "genome": "GCF_000002945.1",
+  "note": "Gene annotation from PomBase (release pombase-2026-12-01), built by pipelines/genes-pombase/convert.py: the S. pombe counterpart of the SGD tracks. UCSC's GenArk assembly carries its own gene annotation, so these are not in the hub overview; they are marked panelDefault, which the embedded JBrowse panel in oridb-v3 reads to draw them by default. Protein-coding genes are coloured green where PomBase records a biological role, blue where uncharacterised, grey where dubious.",
+  "section": "annotation",
+  "containers": [],
+  "tracks": [
+    {
+      "id": "protein_coding",
+      "file": "pombase.protein_coding.bb",
+      "type": "bigBed 12 +",
+      "shortLabel": "Genes (PomBase)",
+      "visibility": "pack",
+      "itemRgb": true,
+      "panelDefault": true,
+      "searchIndex": "name",
+      "priority": 1,
+      "longLabel": "Protein-coding genes from PomBase (2026-12-01): 4,383 with a biological role in green, 638 uncharacterised in blue, 98 dubious in grey; exons, UTRs thin"
+    },
+    {
+      "id": "rna_genes",
+      "file": "pombase.rna_genes.bb",
+      "type": "bigBed 12 +",
+      "shortLabel": "RNA (PomBase)",
+      "visibility": "pack",
+      "itemRgb": true,
+      "panelDefault": true,
+      "searchIndex": "name",
+      "priority": 2,
+      "longLabel": "Structural RNA genes from PomBase (2026-12-01): 196 tRNA in purple, 74 snoRNA orange, 37 sncRNA green, 49 rRNA pink, 5 snRNA yellow; lncRNA genes not shown"
+    }
+  ]
+}

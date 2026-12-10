@@ -16,7 +16,17 @@ Three things need doing to the files as published, and each is recorded in datas
     chromosome ends inside it, so a few intervals run past the end of the sequence.
     Those are clipped. One interval in the leftward-fork file starts past the end of
     chromosome I altogether and is dropped: there is nothing to clip it to.
+  - **Fork direction is converted to the hub's one sign convention.** GSE62108 publishes
+    the fraction of forks moving leftward, 0 to 1. Every other fork-direction track in
+    this hub, in both species, is replication fork directionality (RFD), rightward minus
+    leftward over all forks, -1 to +1, so that an origin is always where the profile
+    rises through zero. Each value L is therefore written as 1 - 2L, exactly the same
+    quantity on the other scale (the rightward fraction is 1 - L).
   - **Nothing else.** Values are published as they are - no rescaling, no smoothing.
+
+The Trep profile is a modelled estimate, not a measurement: Daigaku et al. calculate
+relative replication times from the Pu-seq fork directions of an asynchronous culture.
+No cells were released from an arrest, so the values are not minutes after a release.
 
 Requires bedGraphToBigWig and bedToBigBed (UCSC) on PATH.
 """
@@ -38,13 +48,17 @@ RENAME = {'chr1': 'I', 'chr2': 'II', 'chr3': 'III'}
 PROFILES = {
     'trep': {
         'file': 'GSE62108_PU-seq_Trep.wig.gz',
-        'measurement': 'replication timing, Trep in minutes after release',
+        'measurement': ('modelled replication time (Trep) calculated from Pu-seq fork '
+                        'directions in an asynchronous culture; not a measured time course'),
         'out': 'puseq.trep.bw',
     },
     'fork_direction': {
         'file': 'GSE62108_PU-seq_leftward_moving_fork.wig.gz',
-        'measurement': 'fraction of forks moving leftward, 0 to 1',
-        'out': 'puseq.leftward_fork.bw',
+        'measurement': ('replication fork directionality (RFD), rightward minus leftward '
+                        'forks over all forks, -1 to +1; converted from the published '
+                        'leftward fraction L as 1 - 2L'),
+        'out': 'puseq.rfd.bw',
+        'transform': 'rfd_from_leftward',
     },
     'termination': {
         'file': 'GSE62108_PU-seq_terminaton-events.wig.gz',
@@ -76,6 +90,14 @@ ORIGINS_AS = """table puseqOrigins
     string  efficiency;  "Published efficiency, percentage of cells"
     )
 """
+
+
+# One sentence for the Data hub page and the description pages: what was done to the
+# deposited files, read by bin/make_descriptions.py here and by oridb-v3's
+# bin/build_datahub.php.
+PROCESSING = ('the authors\' series-level derived profiles from GEO, sequences renamed and '
+              'clipped to the chromosome ends; fork direction converted from the leftward '
+              'fraction to RFD (1 - 2L); values otherwise as published')
 
 
 # NCBI returns 403 to a burst of requests rather than 429, so a run that fetches
@@ -180,7 +202,10 @@ def main():
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--hub-root', required=True)
     ap.add_argument('--raw-dir', default='raw', help='where the GEO files are cached')
-    ap.add_argument('--genome', default='ASM294v2')
+    ap.add_argument('--genome', default='GCF_000002945.1',
+                    help="the hub's name for the assembly: its directory and chrom.sizes")
+    ap.add_argument('--assembly', default='ASM294v2',
+                    help='the assembly the data are on, as dataset.json records it')
     a = ap.parse_args()
 
     sizes_path = os.path.join(a.hub_root, f'{a.genome}.chrom.sizes')
@@ -198,6 +223,10 @@ def main():
         src = fetch(spec['file'], a.raw_dir)
         reader = bedgraph_intervals if spec['file'].endswith('.bedgraph.gz') else wig_intervals
         source = reader(src)
+        if spec.get('transform') == 'rfd_from_leftward':
+            # Leftward fraction L -> RFD = rightward - leftward = (1 - L) - L. The
+            # published values have three decimals, so this is exact at that precision.
+            source = ((c, s0, e, round(1.0 - 2.0 * v, 6)) for c, s0, e, v in source)
         window = None
         if spec.get('recentre'):
             source, step, window = recentre(source)
@@ -250,10 +279,12 @@ def main():
         'title': 'Polymerase usage sequencing (Pu-seq) in S. pombe (Daigaku et al. 2015), '
                  'the published derived profiles on ASM294v2',
         'organism': 'Schizosaccharomyces pombe',
-        'assembly': a.genome,
+        'assembly': a.assembly,
         'bin_size_bp': record['trep']['bin_size_bp'],
-        'measurement': 'replication timing, fork direction, termination and origin efficiency',
+        'measurement': ('modelled replication timing, fork direction, termination and '
+                        'origin efficiency'),
         'scale': 'see each track; the units differ between them',
+        'processing': PROCESSING,
         'source': {
             'doi': '10.1038/nsmb.2962',
             'pubmed': '25664722',
@@ -268,6 +299,8 @@ def main():
             'transformations': [
                 'sequences renamed chr1/chr2/chr3 -> I/II/III',
                 'intervals clipped to the chromosome end; intervals starting past it dropped',
+                'fork direction converted from the leftward fraction L to RFD = 1 - 2L, '
+                'the sign convention of every fork-direction track in the hub',
             ],
         },
         'tracks': record,

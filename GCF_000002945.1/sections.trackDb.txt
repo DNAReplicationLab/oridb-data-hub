@@ -23,9 +23,9 @@ priority 3
 
 track ov_sp_mcm
 parent oridb_overview
-bigDataUrl foss2021/mcm2chec.hu_rep1.all.bw
-shortLabel Mcm2 ChEC (Foss 2021)
-longLabel MCM2-7 occupancy by chromatin endogenous cleavage in hydroxyurea (Foss et al. 2021); 1 is average coverage
+bigDataUrl foss2021/mcm2chec.g1_rep1.all.bw
+shortLabel MCM (Foss 2021)
+longLabel MCM2-7 occupancy by chromatin endogenous cleavage in G1-arrested cells, where the helicase is loaded (Foss et al. 2021); 1 is average coverage
 type bigWig
 visibility full
 color 27,120,55
@@ -39,8 +39,8 @@ priority 4
 track ov_sp_init
 parent oridb_overview
 bigDataUrl daigaku2015/puseq.origins.bb
-shortLabel Origins (Daigaku 2015)
-longLabel Origin calls with firing efficiency from polymerase usage (Daigaku et al. 2015)
+shortLabel Origins (Daigaku)
+longLabel Pu-seq origin calls (Daigaku et al. 2015), not OriDB records: shaded by firing efficiency
 type bigBed 6 +
 visibility pack
 color 26,82,118
@@ -48,26 +48,26 @@ priority 5
 
 track ov_sp_fd
 parent oridb_overview
-bigDataUrl daigaku2015/puseq.leftward_fork.bw
-shortLabel Fork dir (Daigaku 2015)
-longLabel Fraction of forks moving leftward, from polymerase usage (Daigaku et al. 2015)
+bigDataUrl daigaku2015/puseq.rfd.bw
+shortLabel RFD (Daigaku)
+longLabel Replication fork directionality from polymerase usage (Daigaku et al. 2015): +1 all forks rightward, -1 all leftward; an origin is where it rises through zero
 type bigWig
 visibility full
 color 26,82,118
-viewLimits 0:1
+viewLimits -1:1
 autoScale off
 alwaysZero off
 graphTypeDefault bar
 maxHeightPixels 100:100:8
 yLineOnOff on
-yLineMark 0.5
+yLineMark 0.0
 priority 6
 
 track ov_sp_timing
 parent oridb_overview
 bigDataUrl daigaku2015/puseq.trep.bw
-shortLabel Trep (Daigaku 2015)
-longLabel Replication timing: Trep in minutes from polymerase usage (Daigaku et al. 2015); early replication plots high
+shortLabel Timing (Daigaku)
+longLabel Modelled replication time from Pu-seq fork directions in an asynchronous culture (Daigaku et al. 2015), not a measured time course; early replication plots high
 type bigWig
 visibility full
 color 106,61,154
@@ -78,6 +78,12 @@ graphTypeDefault points
 maxHeightPixels 100:100:8
 negateValues on
 priority 7
+
+track oridb_annotation
+superTrack on
+shortLabel Genes
+longLabel Reference gene annotation: SGD on S. cerevisiae, PomBase on S. pombe
+priority 1
 
 track oridb_v3
 superTrack on
@@ -100,7 +106,7 @@ priority 4
 track oridb_footprint
 superTrack on
 shortLabel Licensing footprints
-longLabel ORC and MCM2-7 occupancy, replisome protein footprints
+longLabel Licensing: ORC and MCM2-7 occupancy, footprints and binding sites
 priority 5
 
 track oridb_forkdir

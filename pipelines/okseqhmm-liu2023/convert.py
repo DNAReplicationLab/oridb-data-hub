@@ -125,6 +125,13 @@ SEGMENT_AS = """table okseqhmmSegment
 """
 
 
+# One sentence saying what was done to the deposited files, read by
+# bin/make_descriptions.py and by oridb-v3's bin/build_datahub.php.
+PROCESSING = ("the Chen lab's published OKseqHMM results at a pinned commit: bigWigs copied "
+              'byte for byte; HMM segments converted from 1-based closed intervals to BED and'
+              ' clipped at chromosome ends')
+
+
 def sha256(path):
     h = hashlib.sha256()
     with open(path, 'rb') as f:
@@ -288,6 +295,7 @@ def main():
         'scale': ('RFD -1 (all forks leftward) to +1 (all forks rightward), RFD = (C - W)/(C + W) '
                   'as in the hub\'s McGuffee 2013 fork directionality, so no flip was applied; '
                   'OEM over 10 kb, -1 to 1'),
+        'processing': PROCESSING,
         'use_in_oridb': ('display only. OriDB v3 does not use these files: they are not in its '
                          'study registry, do not enter its tier rule and give no per-origin '
                          'values. An initiation zone is a segment of the RFD profile, not an '

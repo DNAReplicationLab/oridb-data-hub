@@ -124,6 +124,11 @@ TRNA_AS = """table sgdRnaGene
 """
 
 
+# One sentence saying what was done to the deposited files, read by
+# bin/make_descriptions.py and by oridb-v3's bin/build_datahub.php.
+PROCESSING = ("SGD's chromosomal-feature GFF (R64-4-1) converted to bigBed on sacCer3, with "
+              'chrmt renamed chrM; sequence lengths checked against the assembly')
+
 def fetch(url, dest):
     if os.path.exists(dest) and os.path.getsize(dest) > 0:
         return dest
@@ -334,6 +339,7 @@ def main():
         'bin_size_bp': None,
         'measurement': 'reference gene annotation, not a measurement',
         'scale': 'features, not a signal',
+        'processing': PROCESSING,
         'source': {
             'archive_series': [],
             'url': GFF_URL,

@@ -80,6 +80,13 @@ TRACKS = [
 ]
 
 
+# One sentence saying what was done to the deposited files, read by
+# bin/make_descriptions.py and by oridb-v3's bin/build_datahub.php.
+PROCESSING = ("the authors' per-base read-depth tables from GEO, averaged into 25 bp bins, "
+              "divided by each library's genome-wide mean depth, and sequences renamed to I, "
+              'II, III')
+
+
 def fetch(name, raw_dir, attempts=4):
     """NCBI answers a burst of requests with 403, so back off rather than fail."""
     path = os.path.join(raw_dir, name)
@@ -192,6 +199,7 @@ def main():
         'measurement': 'MCM2-7 occupancy by chromatin endogenous cleavage (ChEC)',
         'scale': 'read depth divided by the genome-wide mean depth of that library; '
                  '1 = average coverage',
+        'processing': PROCESSING,
         'source': {
             'doi': '10.1371/journal.pgen.1009714',
             'pubmed': '34473702',

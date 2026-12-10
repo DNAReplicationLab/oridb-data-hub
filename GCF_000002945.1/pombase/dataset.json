@@ -1,0 +1,53 @@
+{
+  "dataset_id": "pombase-asm294v2",
+  "title": "Gene annotation from PomBase (pombase-2026-12-01)",
+  "organism": "Schizosaccharomyces pombe",
+  "assembly": "ASM294v2",
+  "bin_size_bp": null,
+  "measurement": "reference gene annotation, not a measurement",
+  "scale": "features, not a signal",
+  "processing": "PomBase's GFF3 of release pombase-2026-12-01 converted to gene models in bigBed on ASM294v2, with the mitochondrion renamed MT; lncRNA genes, pseudogenes and the two extra contigs left out",
+  "source": {
+    "archive_series": [],
+    "url": "https://www.pombase.org/data/releases/pombase-2026-12-01/gff/Schizosaccharomyces_pombe_all_chromosomes.gff3",
+    "release": "pombase-2026-12-01",
+    "sha256": "fbdef9a342102dd00e3c57f45f98ae78fe7f1e113a381bf65a42943985611ef0",
+    "citation": "PomBase, https://www.pombase.org/; Rutherford KM, Lera-Ramirez M, Wood V. PomBase: a Global Core Biodata Resource - growth, collaboration, and sustainability. Genetics 227:iyae007 (2024)",
+    "pubmed": "38376816",
+    "doi": "10.1093/genetics/iyae007"
+  },
+  "provenance": {
+    "pipeline": "pipelines/genes-pombase/convert.py",
+    "pipeline_revision": null,
+    "validation": "every feature lies inside its sequence in GCF_000002945.1.chrom.sizes; the run aborts otherwise",
+    "dropped_genes_on_extra_contigs": {
+      "chr_II_telomeric_gap": 5,
+      "mating_type_region": 2
+    },
+    "caveat": "UCSC serves its own gene annotation on this GenArk assembly; these tracks exist for the embedded JBrowse panel and are not in the hub overview for that reason"
+  },
+  "counts": {
+    "protein_coding": {
+      "characterised": 4383,
+      "uncharacterised": 638,
+      "dubious": 98
+    },
+    "rna_genes": {
+      "tRNA": 196,
+      "sncRNA": 37,
+      "snoRNA": 74,
+      "rRNA": 49,
+      "snRNA": 5
+    }
+  },
+  "tracks": {
+    "pombase.protein_coding": {
+      "features": 5119,
+      "bytes": 504021
+    },
+    "pombase.rna_genes": {
+      "features": 361,
+      "bytes": 90262
+    }
+  }
+}
