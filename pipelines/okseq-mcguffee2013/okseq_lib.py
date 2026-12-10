@@ -139,7 +139,7 @@ def call_sites(fds, deriv, step=1000, min_height=0.02, min_sep_bp=5000, mask=Non
 def nearest_distance(calls, origins, window=20000, mode='midpoint', pos_col='peak'):
     """Distance from each Confirmed origin to that study's nearest call, within `window`.
     mode='midpoint': |origin midpoint - call position|  (the definition used in
-    oridb-v3/docs/study_resolution.csv, where width and error are separate axes)
+    oridb-v3/reference/calls/study_resolution.csv, where width and error are separate axes)
     mode='gap':      interval-to-interval gap, 0 when the call interval covers the origin."""
     out = []
     for _, o in origins.iterrows():

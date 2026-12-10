@@ -1,14 +1,14 @@
 {
   "dataset_id": "oridb_v3-asm294v2",
-  "title": "OriDB 3.0.0-trial.2 records on ASM294v2",
+  "title": "OriDB 3.0.0-trial.2.1 records on ASM294v2",
   "organism": "Schizosaccharomyces pombe",
   "assembly": "ASM294v2",
   "measurement": "curated origin records, not a measurement",
   "scale": "intervals; origins scored and coloured by evidence tier, elements by side (A blue, B brown) and evidence (dark confirmed, pale predicted)",
   "source": {
     "repository": "https://github.com/DNAReplicationLab/oridb-v3",
-    "release": "3.0.0-trial.2",
-    "release_generated": "2026-12-09",
+    "release": "3.0.0-trial.2.1",
+    "release_generated": "2026-12-10",
     "tables": {
       "origins.tsv": {
         "md5": "1c36959959a1c0e71dc1a62882428311",
@@ -20,7 +20,7 @@
     "pipeline": "oridb-v3/bin/build_oridb_tracks.py",
     "pipeline_revision": "a98782a9d6ba6733df4852becdc4e1545b3031bf",
     "pipeline_sha256": "fa129c80e579a3265ac3a151a7b3dc9773fb4c70d1b3b889b776a081b12fddb2",
-    "generated": "2026-12-10T06:04:22Z"
+    "generated": "2026-12-10T08:49:32Z"
   },
   "tracks": [
     {
@@ -29,7 +29,7 @@
       "autosql": "origins.as",
       "source_table": "origins.tsv",
       "features": 741,
-      "sha256": "92b49c3a4fafa2e2fad7a3b90fecb639ebe8f82650d5ebc740d25af11349ee0a"
+      "sha256": "1b6d6a7a8281a4c948bcfb2e5b7898569a30a58713f1071f5291f4811c858fef"
     }
   ]
 }

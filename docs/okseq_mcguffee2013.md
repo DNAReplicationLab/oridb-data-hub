@@ -338,7 +338,7 @@ as one site" question matters particularly for this axis.
 
 ## 10. Resolution against the Confirmed tier
 
-Measured exactly as `oridb-v3/docs/study_resolution.csv` does: for each of the 410 Confirmed
+Measured exactly as `oridb-v3/reference/calls/study_resolution.csv` does: for each of the 410 Confirmed
 cerevisiae origins, the distance to this study's nearest call, within a 20 kb window.
 
 | measure | value |
