@@ -1,5 +1,5 @@
 table oridbOrigins
-"OriDB 3.0.0-trial.3 replication origins"
+"OriDB 3.0.0-trial.3.1 replication origins"
     (
     string  chrom;        "Reference sequence"
     uint    chromStart;   "Start, 0-based"
@@ -7,8 +7,8 @@ table oridbOrigins
     string  name;         "OriDB accession"
     uint    score;        "Shaded by tier: Confirmed 1000 to Not assessed 200"
     char[1] strand;       "Not applicable to an origin"
-    uint    thickStart;   "Same as chromStart"
-    uint    thickEnd;     "Same as chromEnd"
+    uint    thickStart;   "The origin's position, 0-based (the feature is its functional interval)"
+    uint    thickEnd;     "The origin's position, end exclusive (one base)"
     uint    reserved;     "Tier colour, as itemRgb"
     string  tier;         "Evidence tier"
     string  arsNegative;  "Inside a fragment that failed an ARS assay"

@@ -1,5 +1,5 @@
 table oridbElements
-"OriDB 3.0.0-trial.3 origin elements"
+"OriDB 3.0.0-trial.3.1 origin elements"
     (
     string  chrom;        "Reference sequence"
     uint    chromStart;   "Start, 0-based"

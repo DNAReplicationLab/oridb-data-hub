@@ -1,5 +1,5 @@
 table oridbRefuted
-"OriDB 3.0.0-trial.3 fragments that failed an ARS assay"
+"OriDB 3.0.0-trial.3.1 fragments that failed an ARS assay"
     (
     string  chrom;        "Reference sequence"
     uint    chromStart;   "Start, 0-based"
