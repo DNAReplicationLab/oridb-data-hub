@@ -325,7 +325,10 @@ width at half the peak's own *height* above zero, bounded by the same prominence
 edges rounded outward to whole 250 bp windows plus one window, as before. 376 of the 383
 intervals changed; the peak (thickStart), the identifiers, the efficiency and every other
 column did not, so no OriDB tier or value moved. The width is smoothing-limited
-(sigma = 2 kb), not the extent of the initiation site.
+(sigma = 2 kb), not the extent of the initiation site: the derivative of a Gaussian-smoothed
+step is that Gaussian, whose full width at half maximum is 2.355 sigma = 4.7 kb, so even a
+perfectly sharp switch in fork direction is drawn about 4,750 bp wide. The track draws the call
+position (thickStart) as the thick part; the paper itself published positions only.
 
 Call width here is the width of the directionality transition — the span over which the fork
 population switches direction — and is **not** the positional error (section 10). A median of

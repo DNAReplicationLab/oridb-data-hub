@@ -85,7 +85,7 @@
         "shortLabel": "IZ (McGuffee)",
         "color": "26,82,118",
         "visibility": "pack",
-        "longLabel": "Initiation zones called from the Okazaki-fragment initiation signal (McGuffee et al. 2013), shaded by efficiency (OEM)",
+        "longLabel": "Initiation zones from the Okazaki-fragment initiation signal (McGuffee et al. 2013): the call is the peak; zone width (median 4.75 kb) is set by smoothing; shaded by efficiency (OEM)",
         "priority": 5,
         "spectrum": true,
         "scoreMin": 100

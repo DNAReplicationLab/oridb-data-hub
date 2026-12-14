@@ -79,7 +79,7 @@ track ov_init
 parent oridb_overview
 bigDataUrl mcguffee2013/okseq.initiation_sites.bb
 shortLabel IZ (McGuffee)
-longLabel Initiation zones called from the Okazaki-fragment initiation signal (McGuffee et al. 2013), shaded by efficiency (OEM)
+longLabel Initiation zones from the Okazaki-fragment initiation signal (McGuffee et al. 2013): the call is the peak; zone width (median 4.75 kb) is set by smoothing; shaded by efficiency (OEM)
 type bigBed 8 +
 visibility pack
 color 26,82,118

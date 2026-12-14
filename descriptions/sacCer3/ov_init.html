@@ -1,5 +1,5 @@
 <h2>IZ (McGuffee)</h2>
-<p>Initiation zones called from the Okazaki-fragment initiation signal (McGuffee et al. 2013), shaded by efficiency (OEM)</p>
+<p>Initiation zones from the Okazaki-fragment initiation signal (McGuffee et al. 2013): the call is the peak; zone width (median 4.75 kb) is set by smoothing; shaded by efficiency (OEM)</p>
 <h3>What it shows</h3>
 <p>From <i>Okazaki-fragment sequencing (McGuffee, Smith &amp; Whitehouse 2013), re-analysed on sacCer3</i>. The dataset measures replication fork directionality and initiation site mapping; its scales: fork directionality -1 (leftward forks) to +1 (rightward forks); OEM 0 to 1.</p>
 <h3>How to read it</h3>
@@ -7,6 +7,7 @@
 <h3>How it was made</h3>
 <p>Re-analysed from the archive reads (2 wild-type runs) by this hub&#x27;s pipeline: Okazaki-fragment 5&#x27; ends counted per strand in 250 bp bins on sacCer3, fork directionality, its derivative and OEM computed, and initiation zones called; the authors&#x27; own tracks were used only to validate.</p>
 <p>Calls: maxima of the derivative of fork directionality, OEM &gt; 0.05. Caveat: efficiencies are raw OEM; the deconvolution correction of the original paper is not applied, so values near termination zones are under-estimates.</p>
+<p>Drawn width: the UCSC browser draws each zone as a thin bar with a thick tick at the call position (thickStart, the derivative peak; the only coordinate OriDB uses), and the origin-page panel draws the bar alone. The bar is the full width at half the derivative peak&#x27;s height above zero, within its prominence bases, edges rounded outward to 250 bp windows plus one window: median 4,750 bp (interquartile range 4,000-5,250, range 1,000-14,000). That width is set almost entirely by the 2 kb Gaussian smoothing of fork directionality, whose own half-maximum width is 4.7 kb, so a perfectly sharp origin would be drawn the same size: it is not the size of the initiation site and not the uncertainty of its position (calls in the two replicates lie a median 250 bp apart; median 348 bp from Confirmed origins). McGuffee et al. (2013) published origin positions only, with no zone widths. Widths changed from half-prominence (median 6,250 bp) on 2026-12-09 (OriDB 3.0.0-trial.2); peaks, names and values unchanged.</p>
 <p>Pipeline: <a href="https://github.com/DNAReplicationLab/oridb-data-hub/tree/main/pipelines/okseq-mcguffee2013"><code>pipelines/okseq-mcguffee2013</code></a>.</p>
 <h3>Source and citation</h3>
 <p><a href="https://doi.org/10.1016/j.molcel.2013.03.004">doi:10.1016/j.molcel.2013.03.004</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/23562327/">PMID 23562327</a><br>

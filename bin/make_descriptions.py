@@ -289,6 +289,10 @@ def track_page(genome, s, by_name, members, records, sections):
         out.append(f'<p>Calls: {e(calls["definition"])}.'
                    + (f' Caveat: {e(calls["caveat"])}.' if calls.get('caveat') else '')
                    + '</p>\n')
+        # What the drawn extent of a call means, where the dataset says: a call set
+        # whose features are wider than its positional precision is otherwise misread.
+        if calls.get('width'):
+            out.append(f'<p>Drawn width: {e(calls["width"])}.</p>\n')
     out.append(pipeline_html(rec))
     if rec.get('licence'):
         lic = rec['licence']

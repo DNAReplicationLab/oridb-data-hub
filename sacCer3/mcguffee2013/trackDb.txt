@@ -99,7 +99,7 @@ track mcguffee2013_init_sites
 parent oridb_initiation
 bigDataUrl mcguffee2013/okseq.initiation_sites.bb
 shortLabel IZ (McGuffee)
-longLabel Initiation zones called from Okazaki fragment directionality (McGuffee et al. 2013, re-analysed by OriDB); score = 1000 x OEM
+longLabel Initiation zones from Okazaki fragment directionality (McGuffee et al. 2013, re-analysed by OriDB): the call is the peak; zone width (median 4.75 kb) is set by smoothing; score = 1000 x OEM
 type bigBed 8 +
 visibility pack
 color 0,0,0

@@ -72,7 +72,7 @@
       "file": "okseq.initiation_sites.bb",
       "type": "bigBed 8 +",
       "shortLabel": "IZ (McGuffee)",
-      "longLabel": "Initiation zones called from Okazaki fragment directionality (McGuffee et al. 2013, re-analysed by OriDB); score = 1000 x OEM",
+      "longLabel": "Initiation zones from Okazaki fragment directionality (McGuffee et al. 2013, re-analysed by OriDB): the call is the peak; zone width (median 4.75 kb) is set by smoothing; score = 1000 x OEM",
       "color": "0,0,0",
       "spectrum": true,
       "scoreMin": 100,
