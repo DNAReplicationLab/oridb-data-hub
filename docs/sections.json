@@ -30,7 +30,7 @@
         "file": "elements.bb",
         "type": "bigBed 9 +",
         "shortLabel": "Elements (OriDB)",
-        "longLabel": "OriDB v3 origin elements: A in blue, B2 and B3 in brown; dark confirmed, pale predicted",
+        "longLabel": "OriDB v3 origin elements: A in blue, B2 and B3 in brown; dark experimentally defined, pale predicted",
         "visibility": "pack",
         "color": "21,70,127",
         "itemRgb": true,

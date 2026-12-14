@@ -23,7 +23,7 @@
       "id": "elements",
       "file": "elements.bb",
       "shortLabel": "Elements (OriDB)",
-      "longLabel": "OriDB v3 origin elements, named accession_class: A in blue, B2 and B3 in brown, dark where confirmed and pale where predicted, the colours of the origin-page figure; score 1000 confirmed, 500 predicted, as in the site's BED export",
+      "longLabel": "OriDB v3 origin elements, named accession_class: A in blue, B2 and B3 in brown, dark where experimentally defined and pale where predicted, the colours of the origin-page figure; score 1000 experimentally defined, 500 predicted, as in the site's BED export",
       "type": "bigBed 9 +",
       "visibility": "pack",
       "color": "21,70,127",
@@ -32,10 +32,10 @@
       "priority": 2
     },
     {
-      "id": "refuted",
-      "file": "refuted_fragments.bb",
+      "id": "ars_negative",
+      "file": "ars_negative_fragments.bb",
       "shortLabel": "ARS-neg (OriDB)",
-      "longLabel": "Fragments that were cloned and did not support autonomous replication; a flag on the sites inside them, never a tier",
+      "longLabel": "Fragments that were cloned and did not support autonomous replication; a flag on the origins inside them, never a tier",
       "type": "bigBed 9 +",
       "visibility": "pack",
       "color": "178,34,34",

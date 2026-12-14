@@ -1,24 +1,24 @@
 {
   "dataset_id": "oridb_v3-saccer3",
-  "title": "OriDB 3.0.0-trial.3.1 records on sacCer3",
+  "title": "OriDB 3.0.0-trial.3.2 records on sacCer3",
   "organism": "Saccharomyces cerevisiae",
   "assembly": "sacCer3",
   "measurement": "curated origin records, not a measurement",
-  "scale": "intervals; origins scored and coloured by evidence tier, elements by side (A blue, B brown) and evidence (dark confirmed, pale predicted)",
+  "scale": "intervals; origins scored and coloured by evidence tier, elements by side (A blue, B brown) and evidence (dark experimentally defined, pale predicted)",
   "source": {
     "repository": "https://github.com/DNAReplicationLab/oridb-v3",
-    "release": "3.0.0-trial.3.1",
-    "release_generated": "2026-12-11",
+    "release": "3.0.0-trial.3.2",
+    "release_generated": "2026-12-14",
     "tables": {
       "origins.tsv": {
-        "md5": "0c7d376110ba2f3e6bbc661edafe73f1",
-        "rows": 1677
+        "md5": "12fd77f9f569c76ad9bb2404799aa2c5",
+        "rows": 1682
       },
       "elements.tsv": {
-        "md5": "705717ab9903ad75c6f823d53bb91a7e",
+        "md5": "52f0e96829e38f5e86d64cc29dcb9245",
         "rows": 1667
       },
-      "refuted_fragments.tsv": {
+      "ars_negative_fragments.tsv": {
         "md5": "c6ad727c58fc1315b3c0f19f9bbf6d7e",
         "rows": 296
       }
@@ -26,9 +26,9 @@
   },
   "provenance": {
     "pipeline": "oridb-v3/bin/build_oridb_tracks.py",
-    "pipeline_revision": "4108b99801e7a106fbe8ab490332b388f80b27c5",
-    "pipeline_sha256": "53f3742ee78ab6527ccad9ab1e4819d939e284d9816e310755eeb1e83e9d5a33",
-    "generated": "2026-12-11T08:51:07Z"
+    "pipeline_revision": "ee7d82c9c3f8d123111a819fff330154bb8f1bd3",
+    "pipeline_sha256": "52882681d999331d96744c6b1ffe5f9d665e2f38c1a1b6042fb68507247ad3c5",
+    "generated": "2026-12-14T14:18:24Z"
   },
   "tracks": [
     {
@@ -36,8 +36,8 @@
       "plain_bed": "origins.bed",
       "autosql": "origins.as",
       "source_table": "origins.tsv",
-      "features": 936,
-      "sha256": "7a599d9b9dc2fba0321d757bc8a0d1166f815220bceb3a8235019c491da36208"
+      "features": 941,
+      "sha256": "440d3643408d30713ca78cf61a65958d9a7ebea8da62ec9e87c15b4b9b5b1351"
     },
     {
       "file": "elements.bb",
@@ -45,15 +45,15 @@
       "autosql": "elements.as",
       "source_table": "elements.tsv",
       "features": 1664,
-      "sha256": "a583e67cd4fdb17df4931e8d5567e738a8ef708311f35b7f419caa31b27df538"
+      "sha256": "66530cd2334b9bf5f219a70316cced6d35e6f6d3d78739ba0679f6f0b4eac49f"
     },
     {
-      "file": "refuted_fragments.bb",
-      "plain_bed": "refuted_fragments.bed",
-      "autosql": "refuted_fragments.as",
-      "source_table": "refuted_fragments.tsv",
+      "file": "ars_negative_fragments.bb",
+      "plain_bed": "ars_negative_fragments.bed",
+      "autosql": "ars_negative_fragments.as",
+      "source_table": "ars_negative_fragments.tsv",
       "features": 296,
-      "sha256": "a885924f80277fdcc5e1e2a80110f64e344320ed050edeb4529327fbda56b1db"
+      "sha256": "96458ed9bac2ae4622f08366f0c4cbd5e2a96965996bef98596db6114d6e0054"
     }
   ]
 }
