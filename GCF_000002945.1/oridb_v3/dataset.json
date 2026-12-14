@@ -18,7 +18,7 @@
   },
   "provenance": {
     "pipeline": "oridb-v3/bin/build_oridb_tracks.py",
-    "pipeline_revision": "ee7d82c9c3f8d123111a819fff330154bb8f1bd3",
+    "pipeline_revision": "b0c8662e573ee4523899f98507a687e90a3874cf",
     "pipeline_sha256": "52882681d999331d96744c6b1ffe5f9d665e2f38c1a1b6042fb68507247ad3c5",
     "generated": "2026-12-14T14:18:24Z"
   },
